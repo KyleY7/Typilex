@@ -2262,6 +2262,13 @@ export class WorkspaceController {
       if (!saveAs && !copyOnly && !isDirty(tab)) return true;
       return this.saveTab(tab, mode);
     }
+    // End the current typing group before asynchronous I/O. A fast edit after
+    // Ctrl+S must undo to the exact saved text even when the write is pending.
+    if (!automatic && !copyOnly && isDirty(tab) && !this.composingTab(tab)) {
+      const boundary = { annotations: isolateHistory.of('full') };
+      if (this.active === tab && this.view) this.view.dispatch(boundary);
+      else tab.state = tab.state.update(boundary).state;
+    }
     const state = tab.state;
     const revision = tab.revision;
     const pathGeneration = tab.pathGeneration;

@@ -78,6 +78,9 @@ test('timed autosave waits for CDP composition and writes committed text with th
   await page.keyboard.insertText('!');
   await expect.poll(async () => (await editorSnapshot(page)).source).toBe('初始\n末尾!');
   await page.bringToFront();
+  await expect
+    .poll(() => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].isFocused()))
+    .toBe(true);
   await expect.poll(() => page.evaluate(() => document.hasFocus())).toBe(true);
   const observation = await page.locator('.cm-content').evaluateHandle((el) => {
     const context = (el as HTMLElement & { editContext?: EventTarget }).editContext ?? el;
@@ -99,12 +102,11 @@ test('timed autosave waits for CDP composition and writes committed text with th
     // Observe a whole configured timer period with a pending composition.
     await page.waitForTimeout(5400);
     const events = await observation.jsonValue();
-    await test
-      .info()
-      .attach('pending-input.json', {
-        body: JSON.stringify(events),
-        contentType: 'application/json',
-      });
+    await writeFile(test.info().outputPath('pending-input.json'), JSON.stringify(events));
+    await test.info().attach('pending-input.json', {
+      body: JSON.stringify(events),
+      contentType: 'application/json',
+    });
     expect(events.filter((e) => e.type === 'compositionstart')).toHaveLength(1);
     expect(events.filter((e) => e.type === 'compositionend')).toHaveLength(0);
     expect(await readFile(file, 'utf8')).toBe(raw);

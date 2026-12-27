@@ -4,6 +4,19 @@ test.use({ trace: 'off' });
 import { selectAllAndType, type RunningEditor } from './electron-helpers';
 
 async function menu(editor: RunningEditor, label: string) {
+  await editor.page.bringToFront();
+  await expect
+    .poll(() =>
+      editor.app.evaluate(({ BrowserWindow }) => {
+        const target = BrowserWindow.getAllWindows().find((w) =>
+          w.webContents.getURL().startsWith('myeditor://app/w/'),
+        );
+        if (!target) return false;
+        if (!target.isFocused()) target.focus();
+        return target.isFocused();
+      }),
+    )
+    .toBe(true);
   await editor.app.evaluate(({ Menu }, name) => {
     const found = Menu.getApplicationMenu()
       ?.items.flatMap((item) => item.submenu?.items ?? [])

@@ -68,6 +68,9 @@ jobs:
       - name: Check installed sandbox, editor, settings, language, CLI and file operations
         run: |
           set -euo pipefail
-          runner=()
-          if [[ "$RUNNER_OS" == Linux ]]; then runner=(xvfb-run --auto-servernum); fi
-          "${runner[@]}" npx --no-install playwright test m0.spec m6-locale m6-launch m6-licenses m3-path-actions --reporter=list --max-failures=3
+          set -- npx --no-install playwright test m0.spec m6-locale m6-launch m6-licenses m3-path-actions --reporter=list --max-failures=3
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            xvfb-run --auto-servernum "$@"
+          else
+            "$@"
+          fi

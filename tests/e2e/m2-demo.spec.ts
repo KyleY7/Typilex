@@ -25,9 +25,11 @@ test('complete Typilex M2 demo renders in one view, edits and undoes, switches m
   // Wait for CodeMirror's deferred end-of-document scroll before returning to the top.
   await expect(page.locator('.cm-content')).toContainText('仍然可以继续书写');
   await afterVisibleFrame(page);
-  await page.locator('.cm-scroller').evaluate((element) => {
-    element.scrollTop = 0;
-  });
+  const viewport = await page.locator('.cm-scroller').boundingBox();
+  if (!viewport) throw Error('No visible document');
+  await page.mouse.move(viewport.x + viewport.width / 2, viewport.y + viewport.height / 2);
+  await page.mouse.wheel(0, -100000);
+  await expect.poll(() => page.locator('.cm-scroller').evaluate((el) => el.scrollTop)).toBe(0);
   await afterVisibleFrame(page);
   await expect(page.locator('.cm-md-block-metadata')).toContainText('Typilex');
   const links = page.locator('.cm-md-toc-link');

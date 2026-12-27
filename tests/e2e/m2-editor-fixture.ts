@@ -3,6 +3,24 @@ import { launchNativeEditor } from './native-electron';
 import { finishDesktopTrace, type RunningEditor } from './electron-helpers';
 
 export { expect };
+// Native menu dispatch and HTML drag both require the OS window to own focus.
+export async function focusDocumentWindow(editor: RunningEditor) {
+  await editor.page.bringToFront();
+  await expect
+    .poll(() =>
+      editor.app.evaluate(({ BrowserWindow }) => {
+        const targets = BrowserWindow.getAllWindows().filter(
+          (win) => win.isVisible() && win.webContents.getURL().startsWith('myeditor://app/w/'),
+        );
+        if (targets.length !== 1) return false;
+        const target = targets[0];
+        if (!target.isFocused()) target.focus();
+        return target === BrowserWindow.getFocusedWindow();
+      }),
+    )
+    .toBe(true);
+  await expect.poll(() => editor.page.evaluate(() => document.hasFocus())).toBe(true);
+}
 export const test = base.extend<{ editor: RunningEditor }>({
   // eslint-disable-next-line no-empty-pattern
   editor: async ({}, use, info) => {

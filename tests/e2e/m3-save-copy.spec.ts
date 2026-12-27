@@ -1,4 +1,4 @@
-import { test, expect, editorSnapshot } from './m2-editor-fixture';
+import { test, expect, editorSnapshot, focusDocumentWindow } from './m2-editor-fixture';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setDialogs, shortcut, dialogCount, type RunningEditor } from './electron-helpers';
@@ -6,6 +6,7 @@ import { setDialogs, shortcut, dialogCount, type RunningEditor } from './electro
 test.use({ trace: 'off' });
 
 async function copy(editor: RunningEditor) {
+  await focusDocumentWindow(editor);
   const count = await dialogCount(editor.app, 'save');
   await editor.app.evaluate(({ Menu, BrowserWindow }) => {
     const item = Menu.getApplicationMenu()

@@ -1,4 +1,4 @@
-import { test, expect, editorSnapshot } from './m2-editor-fixture';
+import { test, expect, editorSnapshot, focusDocumentWindow } from './m2-editor-fixture';
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setDialogs, shortcut, selectAllAndType } from './electron-helpers';
@@ -22,7 +22,9 @@ test('tab drag and keyboard reorder retain active dirty content, identity, selec
   const current = page.getByRole('tab', { selected: true }),
     id = await current.getAttribute('data-document-id'),
     before = await editorSnapshot(page);
-  await tabs.nth(1).dragTo(tabs.nth(3));
+  await focusDocumentWindow(editor);
+  await expect(current).toHaveAttribute('data-dirty', 'true');
+  await tabs.nth(1).dragTo(tabs.nth(3), { steps: 12 });
   await expect(tabs).toHaveText(['未命名', 'B.md', 'C.md •', 'A.md']);
   await expect(current).toHaveAttribute('data-document-id', id!);
   expect(await editorSnapshot(page)).toEqual(before);

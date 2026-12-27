@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="280" viewBox="0 0 480 280" role="img" aria-labelledby="title desc">
+  <title id="title">一页新绿</title>
+  <desc id="desc">原创矢量图：浅色纸页、绿色叶片与三条文字线，无脚本和外部资源。</desc>
+  <rect width="480" height="280" rx="24" fill="#eeeae2" />
+  <rect x="105" y="32" width="270" height="216" rx="12" fill="#fffdf8" />
+  <path d="M165 135C148 89 192 61 253 72c-1 54-30 84-73 69" fill="#627b65" />
+  <path d="m161 165 64-66" fill="none" stroke="#405a44" stroke-width="5" stroke-linecap="round" />
+  <path d="M185 180h126m-126 18h102m-102 18h118" fill="none" stroke="#c3bcae" stroke-width="5" stroke-linecap="round" />
+</svg>

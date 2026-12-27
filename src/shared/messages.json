@@ -1,0 +1,1677 @@
+{
+  "界面语言": ["Language", "介面語言"],
+  "图表 SVG 无效": ["Invalid diagram SVG", "圖表 SVG 無效"],
+  "图表服务返回了无效数据": ["Invalid diagram service response", "圖表服務返回了無效資料"],
+  "图表源码须为非空文本，最多 50000 个字符": [
+    "Enter 1–50,000 characters of diagram source",
+    "圖表原始碼須為非空文本，最多 50000 個字元"
+  ],
+  "图表队列已满，请稍后重试": ["Diagram queue full. Try again later", "圖表佇列已滿，請稍後重試"],
+  "图表服务已关闭，请重新编辑图表重试": [
+    "Diagram service closed. Edit the diagram to retry",
+    "圖表服務已關閉，請重新編輯圖表重試"
+  ],
+  "图表处理超时，请简化图表后重试": [
+    "Diagram timed out. Simplify it and retry",
+    "圖表處理超時，請簡化圖表後重試"
+  ],
+  "图表服务未能启动": ["Diagram service failed to start", "圖表服務未能啟動"],
+  "文档窗口已关闭": ["Document window closed", "文件視窗已關閉"],
+  "编辑窗口已关闭": ["Editor window closed", "編輯視窗已關閉"],
+  "选择受信任的 Pandoc 主程序": [
+    "Choose a trusted Pandoc executable",
+    "選擇受信任的 Pandoc 主程式"
+  ],
+  "允许 Typilex 使用此程序转换文档？": [
+    "Allow Typilex to convert documents with this program?",
+    "允許 Typilex 使用此程式轉換文件？"
+  ],
+  "取消": ["Cancel", "取消"],
+  "信任并验证": ["Trust and verify", "信任並驗證"],
+  "请选择普通文件，不支持链接。": [
+    "Select a regular file. Links are unsupported.",
+    "請選擇普通檔案，不支援連結。"
+  ],
+  "导出请求无效。": ["Invalid export request.", "匯出請求無效。"],
+  "文档标识": ["Document ID", "文件標識"],
+  "导出内容": ["Export content", "匯出內容"],
+  "导出期间文档已关闭、移窗或更名。": [
+    "The document was closed, moved or renamed during export.",
+    "匯出期間文件已關閉、移窗或更名。"
+  ],
+  "打印任务": ["Print job", "列印任務"],
+  "当前文档没有可覆盖的导出记录，请先另存。": [
+    "Save a new export before overwriting a previous one.",
+    "當前文件沒有可覆蓋的匯出記錄，請先另存。"
+  ],
+  "导出 ": ["Export ", "匯出 "],
+  "请选择 ": ["Select a ", "請選擇 "],
+  " 文件。": [" file.", " 檔案。"],
+  "上次导出的文件已改变或移除，请重新选择目标。": [
+    "The previous export changed or was removed. Choose a destination again.",
+    "上次匯出的檔案已改變或移除，請重新選擇目標。"
+  ],
+  "确认替换已有文件？": ["Replace existing file?", "確認替換已有檔案？"],
+  "替换": ["Replace", "替換"],
+  "导出文件为空。": ["The exported file is empty.", "匯出檔案為空。"],
+  "不能覆盖已打开的文档。": ["Cannot overwrite an open document.", "不能覆蓋已開啟的文件。"],
+  "目标已变化，未覆盖。": ["Destination changed. Nothing overwritten.", "目標已變化，未覆蓋。"],
+  "长图超过 30000 行像素或 2400 万像素，请减小宽度、拆分文档或改用分页 PDF。": [
+    "Image exceeds 30,000 px in height or 24 megapixels. Reduce width, split the document or export a paginated PDF.",
+    "長圖超過 30000 行畫素或 2400 萬畫素，請減小寬度、拆分文件或改用分頁 PDF。"
+  ],
+  "截图尺寸不符，已停止导出。": [
+    "Screenshot dimensions differ. Export stopped.",
+    "截圖尺寸不符，已停止匯出。"
+  ],
+  "打印窗口已关闭。": ["Print window closed.", "列印視窗已關閉。"],
+  "未打印。": ["Nothing printed.", "未列印。"],
+  "历史版本不完整或校验失败，已保留原有文件。": [
+    "Version incomplete or verification failed. Original file preserved.",
+    "歷史版本不完整或校驗失敗，已保留原有檔案。"
+  ],
+  "历史版本请求无效。": ["Invalid version request.", "歷史版本請求無效。"],
+  "无法保存或整理历史版本，未覆盖原文件。请检查备份目录和可用空间。": [
+    "Cannot manage versions. Original preserved. Check backup folder and free space.",
+    "無法儲存或整理歷史版本，未覆蓋原檔案。請檢查備份目錄和可用空間。"
+  ],
+  "无法读取文件夹，请检查访问权限及 Windows 文件属性组件。": [
+    "Cannot read folder. Check permissions and Windows file attribute support.",
+    "無法讀取資料夾，請檢查訪問許可權及 Windows 檔案屬性元件。"
+  ],
+  "无法读取文件夹，请检查访问权限。": [
+    "Cannot read folder. Check permissions.",
+    "無法讀取資料夾，請檢查訪問許可權。"
+  ],
+  "重新打开的编码或版本无效。": [
+    "Invalid encoding or revision for reopening.",
+    "重新開啟的編碼或版本無效。"
+  ],
+  "磁盘版本请求无效。": ["Invalid disk revision request.", "磁碟版本請求無效。"],
+  "不支持编码 {0}。": ["Unsupported encoding {0}.", "不支援編碼 {0}。"],
+  "请选择明确的 UTF-8、UTF-16LE 或 UTF-16BE 编码。": [
+    "Choose UTF-8, UTF-16LE or UTF-16BE explicitly.",
+    "請選擇明確的 UTF-8、UTF-16LE 或 UTF-16BE 編碼。"
+  ],
+  "文件含有非法 UTF-8 字节，请选择文件的实际编码。": [
+    "Invalid UTF-8 bytes. Choose the actual encoding.",
+    "檔案含有非法 UTF-8 位元組，請選擇檔案的實際編碼。"
+  ],
+  "文件不能以 {0} 无损解码，请选择其他编码。": [
+    "Cannot decode losslessly as {0}. Choose another encoding.",
+    "檔案不能以 {0} 無損解碼，請選擇其他編碼。"
+  ],
+  "此阶段不支持 UTF-32，请先转换为 UTF-8。": [
+    "UTF-32 unsupported. Convert to UTF-8 first.",
+    "此階段不支援 UTF-32，請先轉換為 UTF-8。"
+  ],
+  "文件的 BOM 表明编码为 {0}。": ["The BOM indicates {0}.", "檔案的 BOM 表明編碼為 {0}。"],
+  "无法可靠识别文件编码，请使用“指定编码打开”。": [
+    "Uncertain encoding. Use Open with Encoding.",
+    "無法可靠識別檔案編碼，請使用“指定編碼開啟”。"
+  ],
+  "编码 {0} 来自自动检测，请核对文本；必要时使用指定编码重新打开。": [
+    "Detected {0}. Check the text and reopen with a specified encoding if needed.",
+    "編碼 {0} 來自自動檢測，請核對文本；必要時使用指定編碼重新開啟。"
+  ],
+  "部分字符无法以 {0} 保存，请改用 UTF-8。": [
+    "Some characters cannot be saved as {0}. Use UTF-8.",
+    "部分字元無法以 {0} 儲存，請改用 UTF-8。"
+  ],
+  "{0} 不支持 BOM，请关闭 BOM 或改用 Unicode 编码。": [
+    "{0} does not support BOM. Disable BOM or use Unicode.",
+    "{0} 不支援 BOM，請關閉 BOM 或改用 Unicode 編碼。"
+  ],
+  "未命名": ["Untitled", "未命名"],
+  "无法读取文件，请检查路径、访问权限或文件占用状态。": [
+    "Cannot read file. Check path, permissions and file locks.",
+    "無法讀取檔案，請檢查路徑、訪問許可權或檔案佔用狀態。"
+  ],
+  "文档已变更，请重新检查磁盘。": [
+    "Document changed. Check disk again.",
+    "文件已變更，請重新檢查磁碟。"
+  ],
+  "文件路径指向了其他位置，已停止自动重载。": [
+    "Path now points elsewhere. Automatic reload stopped.",
+    "檔案路徑指向了其他位置，已停止自動過載。"
+  ],
+  "磁盘文件已被其他标签打开。": ["File already open in another tab.", "磁碟檔案已被其他標籤開啟。"],
+  "磁盘内容已再次改变，请重新检查。": [
+    "Disk content changed again. Check again.",
+    "磁碟內容已再次改變，請重新檢查。"
+  ],
+  "目标已有打开的文档。": ["Destination already open.", "目標已有開啟的文件。"],
+  "请等待移窗完成后再试。": ["Wait for the window transfer to finish.", "請等待移窗完成後再試。"],
+  "文件已在外部修改，请先核对文档。": [
+    "File modified externally. Review the document first.",
+    "檔案已在外部修改，請先核對文件。"
+  ],
+  "文档状态已更新，请重试。": ["Document state updated. Retry.", "文件狀態已更新，請重試。"],
+  "移窗请求已失效。": ["Window transfer request expired.", "移窗請求已失效。"],
+  "该文档已打开，请先关闭对应标签或稍后恢复。": [
+    "Document already open. Close its tab or restore later.",
+    "該文件已開啟，請先關閉對應標籤或稍後恢復。"
+  ],
+  "原文件已移动或不可用，已作为未命名文档恢复。原路径 ": [
+    "Original moved or unavailable. Restored as untitled. Original path ",
+    "原檔案已移動或不可用，已作為未命名文件恢復。原路徑 "
+  ],
+  "磁盘内容有变化。已恢复草稿，请核对后手动保存。": [
+    "Disk content changed. Draft restored. Review and save manually.",
+    "磁碟內容有變化。已恢復草稿，請核對後手動儲存。"
+  ],
+  "文件已改变或正在其他标签中打开，请重新搜索。": [
+    "File changed or open in another tab. Search again.",
+    "檔案已改變或正在其他標籤中開啟，請重新搜尋。"
+  ],
+  "无法无损替换，请先在编辑器中打开文件。": [
+    "Cannot replace losslessly. Open the file in the editor first.",
+    "無法無損替換，請先在編輯器中開啟檔案。"
+  ],
+  "没有可用的备份目录。": ["No backup folder available.", "沒有可用的備份目錄。"],
+  "保存版本无效。": ["Invalid save revision.", "儲存版本無效。"],
+  "文档已移窗，请在新窗口保存。": [
+    "Document moved. Save in the new window.",
+    "文件已移窗，請在新視窗儲存。"
+  ],
+  "此保存请求已过期，较新的版本已经保存。": [
+    "Stale save request. A newer revision is already saved.",
+    "此儲存請求已過期，較新的版本已經儲存。"
+  ],
+  "请先选择保存位置。": ["Choose a save location first.", "請先選擇儲存位置。"],
+  "原路径指向了其他位置，已停止覆盖。请另存为或重新打开。": [
+    "Original path now points elsewhere. Save As or reopen.",
+    "原路徑指向了其他位置，已停止覆蓋。請另存為或重新開啟。"
+  ],
+  "副本不能覆盖当前文件，请选择其他位置。": [
+    "A copy cannot replace the current file. Choose another location.",
+    "副本不能覆蓋當前檔案，請選擇其他位置。"
+  ],
+  "此文件已在其他标签中打开，请先关闭该标签。": [
+    "File already open in another tab. Close that tab first.",
+    "此檔案已在其他標籤中開啟，請先關閉該標籤。"
+  ],
+  "磁盘文件已被外部修改或删除，请重新载入或另存为。": [
+    "File changed or deleted externally. Reload or Save As.",
+    "磁碟檔案已被外部修改或刪除，請重新載入或另存為。"
+  ],
+  "保存期间磁盘文件发生变化，已保留外部版本。": [
+    "File changed during save. External version preserved.",
+    "儲存期間磁碟檔案發生變化，已保留外部版本。"
+  ],
+  "保存完成时检测到外部修改，请核对磁盘文件。": [
+    "External changes detected after saving. Check the file on disk.",
+    "儲存完成時檢測到外部修改，請核對磁碟檔案。"
+  ],
+  "文件已写入，但无法核对保存结果。请保留当前内容并检查磁盘文件。": [
+    "File written but unverified. Keep current content and check the disk file.",
+    "檔案已寫入，但無法核對儲存結果。請保留當前內容並檢查磁碟檔案。"
+  ],
+  "无法保存文件，原文件将保留。请检查可用空间、访问权限或文件占用状态后重试。": [
+    "Save failed. Original preserved. Check space, permissions and file locks.",
+    "無法儲存檔案，原檔案將保留。請檢查可用空間、訪問許可權或檔案佔用狀態後重試。"
+  ],
+  "请选择普通文本文件。": ["Select a regular text file.", "請選擇普通文本檔案。"],
+  "文件正在被其他程序修改，请稍后重试。": [
+    "Another program is editing the file. Try later.",
+    "檔案正在被其他程式修改，請稍後重試。"
+  ],
+  "文档窗口身份无效。": ["Invalid document window identity.", "文件視窗身份無效。"],
+  "此窗口没有访问该文档的权限。": [
+    "This window cannot access that document.",
+    "此視窗沒有訪問該文件的許可權。"
+  ],
+  "此文档正在移到新窗口。": ["Moving document to a new window.", "此文件正在移到新視窗。"],
+  "搜索请求无效。": ["Invalid search request.", "搜尋請求無效。"],
+  "打开的文档过大，请缩小搜索范围。": [
+    "Open document too large. Narrow the search.",
+    "開啟的文件過大，請縮小搜尋範圍。"
+  ],
+  "已达到 50000 处上限": ["Limit of 50,000 matches reached", "已達到 50000 處上限"],
+  "匹配行已改变，请重新搜索。": [
+    "Matching line changed. Search again.",
+    "匹配行已改變，請重新搜尋。"
+  ],
+  "替换结果过大。": ["Replacement too large.", "替換結果過大。"],
+  "搜索已取消。": ["Search canceled.", "搜尋已取消。"],
+  "搜索失败，请检查目录和文件权限。": [
+    "Search failed. Check directory and file permissions.",
+    "搜尋失敗，請檢查目錄和檔案許可權。"
+  ],
+  "搜索已过期，请重新搜索。": ["Search expired. Search again.", "搜尋已過期，請重新搜尋。"],
+  "文件已移动或搜索已取消。": ["File moved or search canceled.", "檔案已移動或搜尋已取消。"],
+  "请先预览替换。": ["Preview replacements first.", "請先預覽替換。"],
+  "缺少 ripgrep，降级搜索仅支持字面量。": [
+    "ripgrep unavailable. Only literal search supported.",
+    "缺少 ripgrep，降級搜尋僅支援字面量。"
+  ],
+  "单行结果过大，已停止搜索": ["Line too large. Search stopped", "單行結果過大，已停止搜尋"],
+  "路径无法解码。": ["Cannot decode path.", "路徑無法解碼。"],
+  "匹配文本不是有效的 UTF-8。": ["Match is not valid UTF-8.", "匹配文本不是有效的 UTF-8。"],
+  "匹配行含有单独的回车，请在文档内查找。": [
+    "Line contains a standalone CR. Use in-document find.",
+    "匹配行含有單獨的回車，請在文件內查詢。"
+  ],
+  "搜索进程异常结束。": ["Search process exited unexpectedly.", "搜尋程序異常結束。"],
+  "文件夹请求无效。": ["Invalid folder request.", "資料夾請求無效。"],
+  "请选择文件夹。": ["Choose a folder.", "請選擇資料夾。"],
+  "此文件夹未授权或已关闭，请重新选择。": [
+    "Folder closed or access denied. Select again.",
+    "此資料夾未授權或已關閉，請重新選擇。"
+  ],
+  "所选文件夹已被替换，请重新选择。": [
+    "Selected folder replaced. Select again.",
+    "所選資料夾已被替換，請重新選擇。"
+  ],
+  "链接指向所选文件夹之外，无法通过文件树访问。": [
+    "Link points outside selected folder. Access from file tree denied.",
+    "連結指向所選資料夾之外，無法通過檔案樹訪問。"
+  ],
+  "此文件夹已关闭。": ["Folder closed.", "此資料夾已關閉。"],
+  "无法修改链接或非规范路径，请刷新后重试。": [
+    "Cannot change links or noncanonical paths. Refresh and retry.",
+    "無法修改連結或非規範路徑，請重新整理後重試。"
+  ],
+  "请选择普通文件。": ["Choose a regular file.", "請選擇普通檔案。"],
+  "请检查文件名、所选位置和操作类型。": [
+    "Check file name, location and operation.",
+    "請檢查檔名、所選位置和操作型別。"
+  ],
+  "路径包含链接或已发生变化，请刷新后重试。": [
+    "Path contains links or changed. Refresh and retry.",
+    "路徑包含連結或已發生變化，請重新整理後重試。"
+  ],
+  "所选项目已被替换。": ["Selected item replaced.", "所選專案已被替換。"],
+  "已经有同名项目，请换一个名称。": [
+    "Name already taken. Choose another.",
+    "已經有同名專案，請換一個名稱。"
+  ],
+  "创建失败，请检查目录权限和文件名。": [
+    "Creation failed. Check folder permissions and name.",
+    "建立失敗，請檢查目錄許可權和檔名。"
+  ],
+  "目标已经存在，未覆盖任何文件。": [
+    "Destination exists. Nothing overwritten.",
+    "目標已經存在，未覆蓋任何檔案。"
+  ],
+  "不能跨卷原子移动，请使用另存为。": [
+    "Cannot move atomically across volumes. Use Save As.",
+    "不能跨卷原子移動，請使用另存為。"
+  ],
+  "移动失败，请检查名称、目标位置和权限。": [
+    "Move failed. Check name, destination and permissions.",
+    "移動失敗，請檢查名稱、目標位置和許可權。"
+  ],
+  "上次移动的记录需要检查，已保留记录和历史版本。": [
+    "Previous move needs review. Log and history preserved.",
+    "上次移動的記錄需要檢查，已保留記錄和歷史版本。"
+  ],
+  "无法读取自动保存设置。请检查用户数据目录中的 config.json5，原文件已保留。": [
+    "Cannot read autosave settings. Check config.json5 in user data. Original preserved.",
+    "無法讀取自動儲存設定。請檢查使用者資料目錄中的 config.json5，原檔案已保留。"
+  ],
+  "自动保存设置无效。": ["Invalid autosave settings.", "自動儲存設定無效。"],
+  "外观设置无效。": ["Invalid appearance settings.", "外觀設定無效。"],
+  "编辑器设置无效。": ["Invalid editor settings.", "編輯器設定無效。"],
+  "设置文件刚被修改，请重试。": ["Settings just changed. Retry.", "設定檔案剛被修改，請重試。"],
+  "最近文件目录已损坏，请清空列表后重试。": [
+    "Recent files index damaged. Clear the list and retry.",
+    "最近檔案目錄已損壞，請清空列表後重試。"
+  ],
+  "此最近文件已移除，请重新选择文件。": [
+    "Recent file removed. Choose it again.",
+    "此最近檔案已移除，請重新選擇檔案。"
+  ],
+  "最近文件路径或时间无效。": ["Invalid recent path or time.", "最近檔案路徑或時間無效。"],
+  "恢复记录无效或已过期。": ["Invalid or expired recovery record.", "恢復記錄無效或已過期。"],
+  "应用状态文件已损坏或版本不受支持，请备份并重置后重试。": [
+    "Application state damaged or unsupported. Back up and reset.",
+    "應用狀態檔案已損壞或版本不受支援，請備份並重置後重試。"
+  ],
+  "应用状态超过大小限制，未写入更改。": [
+    "Application state too large. Changes not written.",
+    "應用狀態超過大小限制，未寫入更改。"
+  ],
+  "移窗请求无效或已过期。": ["Invalid or expired transfer request.", "移窗請求無效或已過期。"],
+  "新窗口重建的内容与原文档不一致。": [
+    "Content in the new window differs from the original.",
+    "新視窗重建的內容與原文件不一致。"
+  ],
+  "未能移到新窗口，已保留原标签。": [
+    "Transfer failed. Original tab preserved.",
+    "未能移到新視窗，已保留原標籤。"
+  ],
+  "文档": ["Document", "文件"],
+  "请等待图片加载完成后再复制。": [
+    "Wait for the image to load before copying.",
+    "請等待圖片載入完成後再複製。"
+  ],
+  "图片地址": ["Image address", "圖片地址"],
+  "此操作仅适用于本地图片。": ["Only available for local images.", "此操作僅適用於本地圖片。"],
+  "图片不是普通文件。": ["Image is not a regular file.", "圖片不是普通檔案。"],
+  "文档位置已变化。": ["Document location changed.", "文件位置已變化。"],
+  "删除此引用并将图片移到回收站？": [
+    "Remove this reference and move image to trash?",
+    "刪除此引用並將圖片移到回收站？"
+  ],
+  "\n其他引用也会失效。撤销文字编辑不会恢复文件。": [
+    "\nOther references will break. Undoing text edits will not restore the file.",
+    "\n其他引用也會失效。撤銷文字編輯不會恢復檔案。"
+  ],
+  "移到回收站": ["Move to Trash", "移到回收站"],
+  "图片操作无效。": ["Invalid image operation.", "圖片操作無效。"],
+  "重命名图片": ["Rename image", "重新命名圖片"],
+  "移动图片到": ["Move image to", "移動圖片到"],
+  "图片": ["Images", "圖片"],
+  "请选择本地路径并保留原扩展名。": [
+    "Select a local path and keep the original extension.",
+    "請選擇本地路徑並保留原副檔名。"
+  ],
+  "仅支持本地图片路径。": ["Only local image paths supported.", "僅支援本地圖片路徑。"],
+  "请先保存文档，再插入需要复制的图片。": [
+    "Save the document before inserting images that need copying.",
+    "請先儲存文件，再插入需要複製的圖片。"
+  ],
+  "文档指定的图片目录位于当前文件夹之外，允许写入吗？": [
+    "Allow writing to the document’s image folder outside the current directory?",
+    "文件指定的圖片目錄位於當前資料夾之外，允許寫入嗎？"
+  ],
+  "创建图片文件夹？": ["Create image folder?", "建立圖片資料夾？"],
+  "图片目录不能包含链接或普通文件。": [
+    "Image directory cannot contain links or regular files in its path.",
+    "圖片目錄不能包含連結或普通檔案。"
+  ],
+  "图片目录已改变。": ["Image folder changed.", "圖片目錄已改變。"],
+  "同名图片过多，请更换目录。": [
+    "Too many images with that name. Choose another directory.",
+    "同名圖片過多，請更換目錄。"
+  ],
+  "每次最多插入 64 张图片。": ["Insert up to 64 images at once.", "每次最多插入 64 張圖片。"],
+  "文档已切换路径。": ["Document path changed.", "文件已切換路徑。"],
+  "请选择本地图片文件。": ["Choose a local image file.", "請選擇本地圖片檔案。"],
+  "剪贴板图片无效或超过 16 MiB。": [
+    "Clipboard image invalid or over 16 MiB.",
+    "剪貼簿圖片無效或超過 16 MiB。"
+  ],
+  "请粘贴位图或拖入 SVG 文件。": [
+    "Paste a bitmap or drop an SVG file.",
+    "請貼上點陣圖或拖入 SVG 檔案。"
+  ],
+  "一次插入的图片总大小不能超过 64 MiB。": [
+    "Total image size cannot exceed 64 MiB per insertion.",
+    "一次插入的圖片總大小不能超過 64 MiB。"
+  ],
+  "图片加载已取消或超时。": ["Image load canceled or timed out.", "圖片載入已取消或超時。"],
+  "图片响应无效。": ["Invalid image response.", "圖片響應無效。"],
+  "图片响应已中断。": ["Image response interrupted.", "圖片響應已中斷。"],
+  "图片超过 16 MiB。": ["Image exceeds 16 MiB.", "圖片超過 16 MiB。"],
+  "图片地址为空或无效。": ["Image address empty or invalid.", "圖片地址為空或無效。"],
+  "不支持此内嵌图片类型。": ["Unsupported embedded image type.", "不支援此內嵌圖片型別。"],
+  "图片 Base64 无效。": ["Invalid Base64 image.", "圖片 Base64 無效。"],
+  "内嵌图片编码无效。": ["Invalid embedded image encoding.", "內嵌圖片編碼無效。"],
+  "图片超过 16 MiB 或为空。": ["Image empty or over 16 MiB.", "圖片超過 16 MiB 或為空。"],
+  "图片地址过长。": ["Image address too long.", "圖片地址過長。"],
+  "图片网址无效。": ["Invalid image URL.", "圖片網址無效。"],
+  "图片地址不能包含登录凭据。": [
+    "Image address cannot include credentials.",
+    "圖片地址不能包含登入憑據。"
+  ],
+  "不加载网络共享图片。": ["Network share images blocked.", "不載入網路共享圖片。"],
+  "不支持此图片协议。": ["Unsupported image protocol.", "不支援此圖片協議。"],
+  "本地图片路径无效。": ["Invalid local image path.", "本地圖片路徑無效。"],
+  "请先保存文档，再加载相对路径图片。": [
+    "Save the document before loading relative images.",
+    "請先儲存文件，再載入相對路徑圖片。"
+  ],
+  "文件不是受支持的图片。": ["Unsupported image file.", "檔案不是受支援的圖片。"],
+  "图片超过 16 MiB 或不是普通文件。": [
+    "Image exceeds 16 MiB or is not a regular file.",
+    "圖片超過 16 MiB 或不是普通檔案。"
+  ],
+  "图片在读取期间发生变化。": ["Image changed while reading.", "圖片在讀取期間發生變化。"],
+  "图片重定向必须使用 HTTP 或 HTTPS。": [
+    "Image redirect must use HTTP or HTTPS.",
+    "圖片重定向必須使用 HTTP 或 HTTPS。"
+  ],
+  "图片重定向缺少地址。": ["Missing redirect location.", "圖片重定向缺少地址。"],
+  "网络图片加载失败。": ["Remote image failed to load.", "網路圖片載入失敗。"],
+  "图片重定向过多。": ["Too many image redirects.", "圖片重定向過多。"],
+  "图片请求无效。": ["Invalid image request.", "圖片請求無效。"],
+  "图片请求过多，请稍后重新加载。": [
+    "Too many image requests. Reload later.",
+    "圖片請求過多，請稍後重新載入。"
+  ],
+  "图片所属文档位置已改变。": ["Image’s document location changed.", "圖片所屬文件位置已改變。"],
+  "已拒绝不受信任的调用来源。": ["Untrusted caller rejected.", "已拒絕不受信任的呼叫來源。"],
+  "操作所属窗口已关闭。": ["Window closed.", "操作所屬視窗已關閉。"],
+  "操作未能完成。": ["Operation failed.", "操作未能完成。"],
+  "每个窗口只打开一个文件夹，已跳过 ": [
+    "One folder per window. Skipped ",
+    "每個視窗只打開一個資料夾，已跳過 "
+  ],
+  "请选择“{0}”的编码": ["Choose encoding for “{0}”", "請選擇“{0}”的編碼"],
+  "打开失败": ["Open failed", "開啟失敗"],
+  "请先保存文档。": ["Save the document first.", "請先儲存文件。"],
+  "文档路径已更改，请重新打开历史版本。": [
+    "Document path changed. Reopen history.",
+    "文件路徑已更改，請重新開啟歷史版本。"
+  ],
+  "请等待当前上传结束。": ["Wait for the current upload to finish.", "請等待當前上傳結束。"],
+  "将下列本地图片交给上传程序？": [
+    "Send these local images to the uploader?",
+    "將下列本地圖片交給上傳程式？"
+  ],
+  "上传": ["Upload", "上傳"],
+  "每次最多打开 256 个路径。": ["Open up to 256 paths at once.", "每次最多開啟 256 個路徑。"],
+  "无效的拖放内容。": ["Invalid drop.", "無效的拖放內容。"],
+  "请先打开可编辑的文档。": ["Open an editable document first.", "請先開啟可編輯的文件。"],
+  "允许": ["Allow", "允許"],
+  "无效的窗口操作。": ["Invalid window operation.", "無效的視窗操作。"],
+  "词数超出限制。": ["Word limit exceeded.", "詞數超出限制。"],
+  "主题目录请求无效。": ["Invalid theme folder request.", "主題目錄請求無效。"],
+  "无效的外观设置。": ["Invalid appearance settings.", "無效的外觀設定。"],
+  "无法读取 config.json5，自动保存已关闭，原配置文件已保留。": [
+    "Cannot read config.json5. Autosave disabled. Original configuration preserved.",
+    "無法讀取 config.json5，自動儲存已關閉，原配置檔案已保留。"
+  ],
+  "重新打开不接受外部路径。": [
+    "Reopen does not accept external paths.",
+    "重新開啟不接受外部路徑。"
+  ],
+  "打开文件夹": ["Open Folder", "開啟資料夾"],
+  "最近文件标识": ["Recent file ID", "最近檔案標識"],
+  "应用状态文件已损坏": ["Application state damaged", "應用狀態檔案已損壞"],
+  "重置前将保留原始状态文件备份。重置会清空最近文件、窗口及每份文件的界面状态，当前打开的文档内容不受影响。": [
+    "A backup will be kept. Reset clears recent files, windows and per-file view state. Open document content is preserved.",
+    "重置前將保留原始狀態檔案備份。重置會清空最近檔案、視窗及每份檔案的介面狀態，當前開啟的文件內容不受影響。"
+  ],
+  "备份并重置": ["Back Up and Reset", "備份並重置"],
+  "打开 Markdown 文档": ["Open Markdown Document", "開啟 Markdown 文件"],
+  "Markdown 与文本": ["Markdown and text", "Markdown 與文本"],
+  "所有文件": ["All files", "所有檔案"],
+  "自动保存仅适用于已命名且编码未变的文档。": [
+    "Autosave requires a named document with unchanged encoding.",
+    "自動儲存僅適用於已命名且編碼未變的文件。"
+  ],
+  "保存副本": ["Save a Copy", "儲存副本"],
+  "文档另存为": ["Save Document As", "文件另存為"],
+  "保存 Markdown 文档": ["Save Markdown Document", "儲存 Markdown 文件"],
+  " - 副本": [" - Copy", " - 副本"],
+  "新增字符无法使用原编码保存": [
+    "New characters cannot be saved in the original encoding",
+    "新增字元無法使用原編碼儲存"
+  ],
+  "可以将这份文档转换为 UTF-8 后保存，或取消并保留未保存内容。": [
+    "Save as UTF-8 or cancel to keep unsaved edits.",
+    "可以將這份文件轉換為 UTF-8 後儲存，或取消並保留未儲存內容。"
+  ],
+  "转为 UTF-8 保存": ["Save as UTF-8", "轉為 UTF-8 儲存"],
+  "文档名称": ["Document name", "文件名稱"],
+  "保存“{0}”的修改？": ["Save changes to “{0}”?", "儲存“{0}”的修改？"],
+  "尚未保存的修改将在关闭后丢失。": [
+    "Unsaved edits will be lost on close.",
+    "尚未儲存的修改將在關閉後丟失。"
+  ],
+  "保存": ["Save", "儲存"],
+  "不保存": ["Don’t Save", "不儲存"],
+  "复制内容": ["Copy content", "複製內容"],
+  "文档操作已完成，但最近文件目录未能更新；请在快速打开中检查或清空列表。": [
+    "Operation complete but recent files could not be updated. Check or clear the list in Quick Open.",
+    "文件操作已完成，但最近檔案目錄未能更新；請在快速開啟中檢查或清空列表。"
+  ],
+  "文档已保存，但未能清理恢复记录。": [
+    "Document saved but recovery records could not be cleared.",
+    "文件已儲存，但未能清理恢復記錄。"
+  ],
+  "文件": ["File", "檔案"],
+  "新建文档": ["New Document", "新建文件"],
+  "打开…": ["Open…", "開啟…"],
+  "打开文件夹…": ["Open Folder…", "開啟資料夾…"],
+  "快速打开…": ["Quick Open…", "快速開啟…"],
+  "重新打开已关闭的文件": ["Reopen Closed File", "重新開啟已關閉的檔案"],
+  "另存为…": ["Save As…", "另存為…"],
+  "保存副本…": ["Save a Copy…", "儲存副本…"],
+  "导出与页面设置…": ["Export and Page Setup…", "匯出與頁面設定…"],
+  "上传全部本地图片…": ["Upload All Local Images…", "上傳全部本地圖片…"],
+  "使用上次设置导出…": ["Export with Last Settings…", "使用上次設定匯出…"],
+  "导出并覆盖上次文件…": ["Overwrite Last Export…", "匯出並覆蓋上次檔案…"],
+  "选择 Pandoc 程序…": ["Choose Pandoc…", "選擇 Pandoc 程式…"],
+  "导出 HTML（当前主题）…": ["Export HTML with Theme…", "匯出 HTML（當前主題）…"],
+  "导出 HTML（无主题）…": ["Export Plain HTML…", "匯出 HTML（無主題）…"],
+  "导出 PDF…": ["Export PDF…", "匯出 PDF…"],
+  "导出整页 PNG…": ["Export Full Page PNG…", "匯出整頁 PNG…"],
+  "打印…": ["Print…", "列印…"],
+  "重命名…": ["Rename…", "重新命名…"],
+  "移动到…": ["Move To…", "移動到…"],
+  "复制路径": ["Copy Path", "複製路徑"],
+  "在文件管理器中显示": ["Show in File Manager", "在檔案管理器中顯示"],
+  "历史版本与恢复…": ["Version History and Recovery…", "歷史版本與恢復…"],
+  "恢复未保存的文档…": ["Recover Unsaved Documents…", "恢復未儲存的文件…"],
+  "自动保存设置…": ["Autosave Settings…", "自動儲存設定…"],
+  "将标签移到新窗口": ["Move Tab to New Window", "將標籤移到新視窗"],
+  "关闭文档": ["Close Document", "關閉文件"],
+  "退出": ["Quit", "退出"],
+  "编辑": ["Edit", "編輯"],
+  "撤销": ["Undo", "撤銷"],
+  "重做": ["Redo", "重做"],
+  "剪切": ["Cut", "剪下"],
+  "复制": ["Copy", "複製"],
+  "复制为富文本": ["Copy as Rich Text", "複製為富文本"],
+  "复制为 Markdown": ["Copy as Markdown", "複製為 Markdown"],
+  "复制为 HTML": ["Copy as HTML", "複製為 HTML"],
+  "切换默认复制格式": ["Toggle Default Copy Format", "切換預設複製格式"],
+  "粘贴": ["Paste", "貼上"],
+  "粘贴为纯文本": ["Paste as Plain Text", "貼上為純文本"],
+  "全选": ["Select All", "全選"],
+  "选中当前行": ["Select Line", "選中當前行"],
+  "选中当前词": ["Select Word", "選中當前詞"],
+  "跳转到文首": ["Go to Start", "跳轉到文首"],
+  "跳转到文末": ["Go to End", "跳轉到文末"],
+  "查找": ["Find", "查詢"],
+  "段落": ["Paragraph", "段落"],
+  "格式": ["Format", "格式"],
+  "清除格式": ["Clear Formatting", "清除格式"],
+  "视图": ["View", "檢視"],
+  "切换源码模式": ["Toggle Source Mode", "切換原始碼模式"],
+  "只读模式": ["Read Only", "只讀模式"],
+  "主题与字体…": ["Themes and Fonts…", "主題與字型…"],
+  "偏好设置…": ["Preferences…", "偏好設定…"],
+  "快捷键…": ["Keyboard Shortcuts…", "快捷鍵…"],
+  "专注模式": ["Focus Mode", "專注模式"],
+  "打字机模式": ["Typewriter Mode", "打字機模式"],
+  "拼写检查": ["Spell Check", "拼寫檢查"],
+  "显示或隐藏工具栏": ["Toggle Toolbar", "顯示或隱藏工具欄"],
+  "显示或隐藏状态栏": ["Toggle Status Bar", "顯示或隱藏狀態列"],
+  "窗口置顶": ["Always on Top", "視窗置頂"],
+  "切换全屏": ["Toggle Full Screen", "切換全屏"],
+  "放大": ["Zoom In", "放大"],
+  "缩小": ["Zoom Out", "縮小"],
+  "恢复缩放": ["Actual Size", "恢復縮放"],
+  "文档列表": ["Documents", "文件列表"],
+  "文件树": ["Files", "檔案樹"],
+  "大纲": ["Outline", "大綱"],
+  "搜索": ["Search", "搜尋"],
+  "帮助": ["Help", "幫助"],
+  "关于 Typilex": ["About Typilex", "關於 Typilex"],
+  "无法初始化恢复目录，请检查权限并及时手动保存。": [
+    "Cannot initialize recovery folder. Check permissions and save manually.",
+    "無法初始化恢復目錄，請檢查許可權並及時手動儲存。"
+  ],
+  "上次移动未能完成历史迁移，已保留记录，请检查用户数据目录。": [
+    "History migration incomplete. Log preserved. Check user data.",
+    "上次移動未能完成歷史遷移，已保留記錄，請檢查使用者資料目錄。"
+  ],
+  "Typilex 启动失败": ["Typilex failed to start", "Typilex 啟動失敗"],
+  "未知错误": ["Unknown error", "未知錯誤"],
+  "找不到 Pandoc。请安装后在「文件 → 选择 Pandoc 程序」中指定路径。": [
+    "Pandoc missing. Install and locate it under File → Choose Pandoc.",
+    "找不到 Pandoc。請安裝後在「檔案 → 選擇 Pandoc 程式」中指定路徑。"
+  ],
+  "请选择 Pandoc 主程序。": ["Select the Pandoc executable.", "請選擇 Pandoc 主程式。"],
+  "Pandoc 执行超时。": ["Pandoc timed out.", "Pandoc 執行超時。"],
+  "Pandoc 启动失败或已取消。": [
+    "Pandoc failed to start or was canceled.",
+    "Pandoc 啟動失敗或已取消。"
+  ],
+  "无法向 Pandoc 发送文档。": ["Cannot send document to Pandoc.", "無法向 Pandoc 傳送文件。"],
+  "Pandoc 输出超过 128 MiB。": ["Pandoc output exceeds 128 MiB.", "Pandoc 輸出超過 128 MiB。"],
+  "Pandoc 转换失败。": ["Pandoc conversion failed.", "Pandoc 轉換失敗。"],
+  "请选择 Pandoc 3 或更新版本。": ["Select Pandoc 3 or later.", "請選擇 Pandoc 3 或更新版本。"],
+  "不支持的格式或参数。": ["Unsupported format or options.", "不支援的格式或引數。"],
+  "当前 Pandoc 不支持该格式。": [
+    "Format unsupported by current Pandoc.",
+    "當前 Pandoc 不支援該格式。"
+  ],
+  "新建 Markdown 文件…": ["New Markdown File…", "新建 Markdown 檔案…"],
+  "新建文件夹…": ["New Folder…", "新建資料夾…"],
+  "在访达中显示": ["Show in Finder", "在訪達中顯示"],
+  "移到回收站…": ["Move to Trash…", "移到回收站…"],
+  "窗口已关闭。": ["Window closed.", "視窗已關閉。"],
+  "所选项目已变化，请重新选择。": [
+    "Selection changed. Select again.",
+    "所選專案已變化，請重新選擇。"
+  ],
+  "将整个文件夹及其中的所有内容移到回收站？": [
+    "Move the entire folder and its contents to trash?",
+    "將整個資料夾及其中的所有內容移到回收站？"
+  ],
+  "将此文件移到回收站？": ["Move this file to trash?", "將此檔案移到回收站？"],
+  "\n已打开的文档将保留在编辑器中。": [
+    "\nOpen documents will remain in the editor.",
+    "\n已開啟的文件將保留在編輯器中。"
+  ],
+  "移动到": ["Move To", "移動到"],
+  "无法把文件夹移到自身内部。": [
+    "Cannot move a folder inside itself.",
+    "無法把資料夾移到自身內部。"
+  ],
+  "磁盘操作已完成，历史或最近文件尚未全部更新，请检查用户数据目录。": [
+    "Disk operation complete. History or recent files partially updated. Check user data.",
+    "磁碟操作已完成，歷史或最近檔案尚未全部更新，請檢查使用者資料目錄。"
+  ],
+  "链接格式无效。": ["Invalid link format.", "連結格式無效。"],
+  "只允许通过系统打开网页或邮件链接。": [
+    "Only web and email links can open externally.",
+    "只允許通過系統開啟網頁或郵件連結。"
+  ],
+  "外部链接不能包含登录凭据。": [
+    "External links cannot include credentials.",
+    "外部連結不能包含登入憑據。"
+  ],
+  "资源超出应用目录。": ["Resource outside application directory.", "資源超出應用目錄。"],
+  "请一次拖入 1 到 256 个本地文件或文件夹。": [
+    "Drop 1–256 local files or folders at once.",
+    "請一次拖入 1 到 256 個本地檔案或資料夾。"
+  ],
+  "{0}无效。": ["Invalid {0}.", "{0}無效。"],
+  "保存请求无效。": ["Invalid save request.", "儲存請求無效。"],
+  "保存请求含未知字段。": ["Unknown save request fields.", "儲存請求含未知欄位。"],
+  "编码": ["Encoding", "編碼"],
+  "保存内容或元数据无效。": ["Invalid content or metadata.", "儲存內容或後設資料無效。"],
+  "换行映射无效。": ["Invalid line ending map.", "換行對映無效。"],
+  "换行映射位置无效。": ["Invalid line ending position.", "換行對映位置無效。"],
+  "拼写请求无效。": ["Invalid spelling request.", "拼寫請求無效。"],
+  "添加到字典": ["Add to Dictionary", "新增到字典"],
+  "样式为空、过大或含不支持的字符": [
+    "CSS empty, too large or contains unsupported characters",
+    "樣式為空、過大或含不支援的字元"
+  ],
+  "需要 CSS 样式表": ["CSS stylesheet required", "需要 CSS 樣式表"],
+  "不支持导入或外部资源": ["Imports and external assets unsupported", "不支援匯入或外部資源"],
+  "请选择编辑器元素": ["Choose editor elements", "請選擇編輯器元素"],
+  "无效的 CSS 声明": ["Invalid CSS declaration", "無效的 CSS 宣告"],
+  "不支持 ": ["Unsupported ", "不支援 "],
+  "禁止加载资源或执行动态内容": [
+    "Loading resources or running dynamic content is forbidden",
+    "禁止載入資源或執行動態內容"
+  ],
+  "属性值无效": ["Invalid property value", "屬性值無效"],
+  "请添加样式规则": ["Add style rules", "請新增樣式規則"],
+  "主题文件夹不能是链接。": ["Theme folder cannot be a link.", "主題資料夾不能是連結。"],
+  "无法重新读取主题。": ["Cannot reload theme.", "無法重新讀取主題。"],
+  "主题监听中断，请重新打开外观设置。": [
+    "Theme watcher stopped. Reopen appearance settings.",
+    "主題監聽中斷，請重新開啟外觀設定。"
+  ],
+  "仅载入前 32 个主题。": ["Only the first 32 themes loaded.", "僅載入前 32 個主題。"],
+  "请使用 64 KiB 以内的普通文件": [
+    "Use a regular file up to 64 KiB",
+    "請使用 64 KiB 以內的普通檔案"
+  ],
+  "上传程序未返回有效的图片网址。": [
+    "Uploader returned no valid image URL.",
+    "上傳程式未返回有效的圖片網址。"
+  ],
+  "返回网址不能包含凭据。": ["Returned URL must omit credentials.", "返回網址不能包含憑據。"],
+  "本地上传服务返回 HTTP ": ["Local uploader returned HTTP ", "本地上傳服務返回 HTTP "],
+  "上传服务响应过大。": ["Upload response too large.", "上傳服務響應過大。"],
+  "上传参数须为 JSON 字符串数组。": [
+    "Upload arguments must be a JSON array of strings.",
+    "上傳引數須為 JSON 字串陣列。"
+  ],
+  "请将 {file} 单独作为一个参数。": [
+    "Pass {file} as a separate argument.",
+    "請將 {file} 單獨作為一個引數。"
+  ],
+  "上传程序输出过大。": ["Uploader output too large.", "上傳程式輸出過大。"],
+  "上传程序退出码 ": ["Uploader exit code ", "上傳程式退出碼 "],
+  "PicGo 未返回与图片一一对应的结果。": [
+    "PicGo did not return one result per image.",
+    "PicGo 未返回與圖片一一對應的結果。"
+  ],
+  "每次可上传 1 到 256 张本地图片。": [
+    "Upload 1–256 local images at once.",
+    "每次可上傳 1 到 256 張本地圖片。"
+  ],
+  "请指定本地上传程序的绝对路径。": [
+    "Enter an absolute path to a local uploader.",
+    "請指定本地上傳程式的絕對路徑。"
+  ],
+  "仅支持本地图片。": ["Local images only.", "僅支援本地圖片。"],
+  "没有可以上传的本地图片。": ["No local images to upload.", "沒有可以上傳的本地圖片。"],
+  "上传期间图片已变化。": ["Image changed during upload.", "上傳期間圖片已變化。"],
+  "拖放操作已结束。": ["Drop ended.", "拖放操作已結束。"],
+  "粘贴的图片过多或过大。": [
+    "Too many pasted images or images too large.",
+    "貼上的圖片過多或過大。"
+  ],
+  "图表请求了受限制的资源或样式：": [
+    "Diagram requested restricted resources or styles: ",
+    "圖表請求了受限制的資源或樣式："
+  ],
+  "代码语言": ["Code language", "程式碼語言"],
+  "Mermaid 图表": ["Mermaid diagram", "Mermaid 圖表"],
+  "图表源码": ["Diagram source", "圖表原始碼"],
+  "代码选项": ["Code options", "程式碼選項"],
+  "代码高亮": ["Syntax highlighting", "程式碼高亮"],
+  "代码行号": ["Code line numbers", "程式碼行號"],
+  "高亮": ["Highlight", "高亮"],
+  "行号": ["Line numbers", "行號"],
+  "代码：": ["Code: ", "程式碼："],
+  "纯文本": ["Plain text", "純文本"],
+  "语言模块未能加载，保留纯文本": [
+    "Language module failed to load. Using plain text",
+    "語言模組未能載入，保留純文本"
+  ],
+  "语言模块未能加载": ["Language module failed to load", "語言模組未能載入"],
+  "图表排版中…": ["Rendering diagram…", "圖表排版中…"],
+  "图表服务不可用，请重新编辑后重试": [
+    "Diagram service unavailable. Edit again to retry",
+    "圖表服務不可用，請重新編輯後重試"
+  ],
+  "双击或按 Enter 编辑图表源码": [
+    "Double-click or press Enter to edit diagram source",
+    "雙擊或按 Enter 編輯圖表原始碼"
+  ],
+  "图表错误：": ["Diagram error: ", "圖表錯誤："],
+  "；双击编辑源码": [". Double-click to edit source", "；雙擊編輯原始碼"],
+  "请先完成输入法选词。": ["Finish IME composition first.", "請先完成輸入法選詞。"],
+  "当前行为空，剪贴板未更改。": ["Empty line. Clipboard unchanged.", "當前行為空，剪貼簿未更改。"],
+  "无法访问剪贴板": ["Clipboard unavailable", "無法訪問剪貼簿"],
+  "复制失败，请检查剪贴板后重试。": [
+    "Copy failed. Check clipboard and retry.",
+    "複製失敗，請檢查剪貼簿後重試。"
+  ],
+  "复制失败，请重试。": ["Copy failed. Try again.", "複製失敗，請重試。"],
+  "默认复制为富文本": ["Default copy format is rich text", "預設複製為富文本"],
+  "默认复制为 Markdown": ["Default copy format is Markdown", "預設複製為 Markdown"],
+  "无法保存复制偏好。": ["Cannot save copy preference.", "無法儲存複製偏好。"],
+  "无法写入恢复快照，请手动保存。": [
+    "Cannot write recovery snapshot. Save manually.",
+    "無法寫入恢復快照，請手動儲存。"
+  ],
+  "无法写入恢复快照，请及时手动保存。": [
+    "Cannot write recovery snapshot. Save manually now.",
+    "無法寫入恢復快照，請及時手動儲存。"
+  ],
+  "未能清理恢复记录，已保留文档。": [
+    "Cannot clear recovery record. Document preserved.",
+    "未能清理恢復記錄，已保留文件。"
+  ],
+  "列一": ["Column 1", "列一"],
+  "列二": ["Column 2", "列二"],
+  "链接": ["Link", "連結"],
+  "图片像素过多，无法复制。": ["Too many pixels to copy.", "圖片畫素過多，無法複製。"],
+  "无法读取图片。": ["Cannot read image.", "無法讀取圖片。"],
+  "无法复制图片。": ["Cannot copy image.", "無法複製圖片。"],
+  "文档仍在解析，请稍后再试。": [
+    "Document still parsing. Try later.",
+    "文件仍在解析，請稍後再試。"
+  ],
+  "图片：{0}": ["Image: {0}", "圖片：{0}"],
+  "进入此处编辑图片源码": ["Enter to edit image source", "進入此處編輯圖片原始碼"],
+  "图片加载失败。": ["Image failed to load.", "圖片載入失敗。"],
+  "无法解码此图片。": ["Cannot decode image.", "無法解碼此圖片。"],
+  "图片未加载{0}": ["Image not loaded{0}", "圖片未載入{0}"],
+  "{0} · 进入此处修正源码": ["{0} · Enter to correct source", "{0} · 進入此處修正原始碼"],
+  "输入辅助": ["Typing", "輸入輔助"],
+  "输入辅助选项": ["Typing options", "輸入輔助選項"],
+  "自动显示 Emoji 建议": ["Auto-suggest emoji", "自動顯示 Emoji 建議"],
+  "括号与引号配对": ["Pair brackets and quotes", "括號與引號配對"],
+  "Markdown 符号配对": ["Pair Markdown markers", "Markdown 符號配對"],
+  "列表续行与缩进": ["Continue and indent lists", "列表續行與縮排"],
+  "智能标点": ["Smart punctuation", "智慧標點"],
+  "关闭": ["Close", "關閉"],
+  "输入时转换": ["As you type", "輸入時轉換"],
+  "仅预览转换": ["Preview only", "僅預覽轉換"],
+  "智能标点 ": ["Smart punctuation ", "智慧標點 "],
+  "Ctrl+Space 可手动补全 Emoji": ["Ctrl+Space for emoji completion", "Ctrl+Space 可手動補全 Emoji"],
+  "Alt 点击或 Alt+Enter 跳转引用定义": [
+    "Alt+Click or Alt+Enter to go to definition",
+    "Alt 點選或 Alt+Enter 跳轉引用定義"
+  ],
+  "Ctrl/Cmd 点击或 Alt+Enter 跳转标题": [
+    "Ctrl/Cmd+Click or Alt+Enter to jump to heading",
+    "Ctrl/Cmd 點選或 Alt+Enter 跳轉標題"
+  ],
+  "Ctrl/Cmd 点击打开链接": ["Ctrl/Cmd+Click to open link", "Ctrl/Cmd 點選開啟連結"],
+  "脚注 {0}：{1}，转到定义": ["Footnote {0}: {1}, go to definition", "腳註 {0}：{1}，轉到定義"],
+  "转到脚注定义；方向键可编辑引用源码，Alt+← 返回": [
+    "Go to footnote definition. Arrow keys edit reference. Alt+← to return",
+    "轉到腳註定義；方向鍵可編輯引用原始碼，Alt+← 返回"
+  ],
+  "脚注 {0}，转到定义": ["Footnote {0}, go to definition", "腳註 {0}，轉到定義"],
+  "源码省略的空单元格；点击定位行尾，Tab 可补齐": [
+    "Omitted empty cell. Click for end of line or Tab to fill",
+    "原始碼省略的空單元格；點選定位行尾，Tab 可補齊"
+  ],
+  "{0}，按 Enter 编辑源码": ["{0}, press Enter to edit source", "{0}，按 Enter 編輯原始碼"],
+  "标题": ["Heading", "標題"],
+  "引用": ["Quote", "引用"],
+  "列表项": ["List item", "列表項"],
+  "分隔线": ["Divider", "分隔線"],
+  "表格": ["Table", "表格"],
+  "脚注定义": ["Footnote definition", "腳註定義"],
+  "YAML 元数据": ["YAML metadata", "YAML 後設資料"],
+  "目录": ["Contents", "目錄"],
+  "数学公式": ["Math", "數學公式"],
+  "{0} 提示，按 Enter 编辑当前段落源码": [
+    "{0} alert, press Enter to edit paragraph source",
+    "{0} 提示，按 Enter 編輯當前段落原始碼"
+  ],
+  "脚注 {0}": ["Footnote {0}", "腳註 {0}"],
+  "返回脚注 {0} 的上次引用": [
+    "Return to last reference of footnote {0}",
+    "返回腳註 {0} 的上次引用"
+  ],
+  "返回脚注 {0} 的引用 {1}": ["Return to reference {1} of footnote {0}", "返回腳註 {0} 的引用 {1}"],
+  "返回上次引用 (Alt+←)": ["Return to last reference (Alt+←)", "返回上次引用 (Alt+←)"],
+  "返回第 {0} 处引用": ["Return to reference {0}", "返回第 {0} 處引用"],
+  "YAML 错误：{0}": ["YAML error: {0}", "YAML 錯誤：{0}"],
+  "YAML 提示：{0}": ["YAML warning: {0}", "YAML 提示：{0}"],
+  "另有 {0} 个字段，进入源码查看": ["{0} more fields in source", "另有 {0} 個欄位，進入原始碼檢視"],
+  "进入卡片编辑源码": ["Enter card to edit source", "進入卡片編輯原始碼"],
+  "空元数据，进入卡片编辑源码": [
+    "Empty metadata. Enter card to edit source",
+    "空後設資料，進入卡片編輯原始碼"
+  ],
+  "文档目录": ["Table of contents", "文件目錄"],
+  "无标题": ["Untitled", "無標題"],
+  "目录更新中…": ["Updating contents…", "目錄更新中…"],
+  "暂无标题": ["No headings", "暫無標題"],
+  "任务：{0}": ["Task: {0}", "任務：{0}"],
+  "空任务": ["Empty task", "空任務"],
+  "点击或按空格切换任务状态": ["Click or press Space to toggle", "點選或按空格切換任務狀態"],
+  "公式视图已关闭": ["Math view closed", "公式檢視已關閉"],
+  "公式队列已满，请稍后重试": ["Math queue full. Try later", "公式佇列已滿，請稍後重試"],
+  "公式引擎未能启动": ["Math engine failed to start", "公式引擎未能啟動"],
+  "公式处理超时，请简化公式后重试": [
+    "Math timed out. Simplify the expression and retry",
+    "公式處理超時，請簡化公式後重試"
+  ],
+  "公式已离开当前视图": ["Expression out of view", "公式已離開當前檢視"],
+  "公式引擎已切换": ["Math engine switched", "公式引擎已切換"],
+  "公式；进入此处编辑 TeX 源码": [
+    "Math. Enter to edit TeX source",
+    "公式；進入此處編輯 TeX 原始碼"
+  ],
+  "此公式所需字体未打包": ["Required math font unavailable", "此公式所需字型未打包"],
+  "字体 {0}：{1}": ["Font {0}: {1}", "字型 {0}：{1}"],
+  "公式超过 32768 个字符，请拆分公式": [
+    "Expression exceeds 32,768 characters. Split it up",
+    "公式超過 32768 個字元，請拆分公式"
+  ],
+  "公式为空": ["Empty expression", "公式為空"],
+  "公式错误：{0}；进入此处修正源码": [
+    "Math error: {0}. Enter to fix source",
+    "公式錯誤：{0}；進入此處修正原始碼"
+  ],
+  "公式工具": ["Math tools", "公式工具"],
+  "公式渲染引擎": ["Math engine", "公式渲染引擎"],
+  "公式自动编号": ["Auto-number equations", "公式自動編號"],
+  "自动编号": ["Auto-number", "自動編號"],
+  "公式 ": ["Math ", "公式 "],
+  "插入公式": ["Insert equation", "插入公式"],
+  "复制 TeX": ["Copy TeX", "複製 TeX"],
+  "复制 MathML": ["Copy MathML", "複製 MathML"],
+  "插入块公式 (Ctrl+Shift+M)": ["Insert display math (Ctrl+Shift+M)", "插入塊公式 (Ctrl+Shift+M)"],
+  "公式有误，无法复制 MathML": [
+    "Invalid expression. Cannot copy MathML",
+    "公式有誤，無法複製 MathML"
+  ],
+  "已复制": ["Copied", "已複製"],
+  "复制失败": ["Copy failed", "複製失敗"],
+  "语法": ["Syntax", "語法"],
+  "Markdown 语法选项": ["Markdown syntax options", "Markdown 語法選項"],
+  "解析与排版": ["Parsing and layout", "解析與排版"],
+  "关闭严格模式后，#标题 也可作为标题。": [
+    "With strict mode off, #Heading also creates a heading.",
+    "關閉嚴格模式後，#標題 也可作為標題。"
+  ],
+  "生成样式": ["Output style", "生成樣式"],
+  "标题生成样式": ["Heading style", "標題生成樣式"],
+  "无序列表符号": ["Bullet marker", "無序列表符號"],
+  "有序列表编号": ["Ordered list numbering", "有序列表編號"],
+  "段落菜单使用所选样式。续行保留当前列表符号；编号使用所选策略。": [
+    "Paragraph commands use these styles. Continued lists keep their markers and use the selected numbering.",
+    "段落選單使用所選樣式。續行保留當前列表符號；編號使用所選策略。"
+  ],
+  "表格过大：最多 1000 行、256 列、10000 个单元格。": [
+    "Table limit is 1,000 rows, 256 columns and 10,000 cells.",
+    "表格過大：最多 1000 行、256 列、10000 個單元格。"
+  ],
+  "粘贴表格不能超过 2 Mi UTF-16 字符。": [
+    "Pasted table exceeds 2 Mi UTF-16 units.",
+    "貼上表格不能超過 2 Mi UTF-16 字元。"
+  ],
+  "嵌套 HTML 表格请分开粘贴。": [
+    "Paste nested HTML tables separately.",
+    "巢狀 HTML 表格請分開貼上。"
+  ],
+  "HTML 表格的合并范围过大。": ["Merged HTML cells too large.", "HTML 表格的合併範圍過大。"],
+  "HTML 表格的合并范围超过 256 列。": [
+    "Merged HTML cells exceed 256 columns.",
+    "HTML 表格的合併範圍超過 256 列。"
+  ],
+  "HTML 表格结构过于复杂。": ["HTML table too complex.", "HTML 表格結構過於複雜。"],
+  "请单独粘贴一张 HTML 表格；混合内容可使用纯文本粘贴。": [
+    "Paste one HTML table at a time. Use plain text for mixed content.",
+    "請單獨貼上一張 HTML 表格；混合內容可使用純文本貼上。"
+  ],
+  "带标题的 HTML 表格请将标题和表格分开粘贴。": [
+    "Paste the caption separately from the table.",
+    "帶標題的 HTML 表格請將標題和表格分開貼上。"
+  ],
+  "HTML 表格含重叠的合并单元格。": [
+    "HTML table contains overlapping cells.",
+    "HTML 表格含重疊的合併單元格。"
+  ],
+  "无法转换粘贴的表格。": ["Cannot convert pasted table.", "無法轉換貼上的表格。"],
+  "请将选区放在一个表头或数据单元格内，再粘贴表格。": [
+    "Select within a single header or body cell before pasting.",
+    "請將選區放在一個表頭或資料單元格內，再貼上表格。"
+  ],
+  "粘贴后的表格超过 1000 行、256 列或 10000 个单元格。": [
+    "Result exceeds 1,000 rows, 256 columns or 10,000 cells.",
+    "粘貼後的表格超過 1000 行、256 列或 10000 個單元格。"
+  ],
+  "表格粘贴需要一个明确的选区；可先按 Esc 合并光标。": [
+    "Select a single range. Press Esc to merge cursors.",
+    "表格貼上需要一個明確的選區；可先按 Esc 合併游標。"
+  ],
+  "此处的语法仍在解析，请稍后粘贴表格。": [
+    "Parsing in progress. Paste later.",
+    "此處的語法仍在解析，請稍後貼上表格。"
+  ],
+  "请将选区放在一个单元格内，或移到表格外。": [
+    "Select inside one cell or outside the table.",
+    "請將選區放在一個單元格內，或移到表格外。"
+  ],
+  "上方插入行": ["Insert row above", "上方插入行"],
+  "↑行": ["↑Row", "↑行"],
+  "下方插入行": ["Insert row below", "下方插入行"],
+  "↓行": ["↓Row", "↓行"],
+  "删除数据行": ["Delete row", "刪除資料行"],
+  "−行": ["−Row", "−行"],
+  "上移行": ["Move row up", "上移行"],
+  "下移行": ["Move row down", "下移行"],
+  "左侧插入列": ["Insert column left", "左側插入列"],
+  "←列": ["←Col", "←列"],
+  "右侧插入列": ["Insert column right", "右側插入列"],
+  "列→": ["Col→", "列→"],
+  "删除列": ["Delete column", "刪除列"],
+  "−列": ["−Col", "−列"],
+  "左移列": ["Move column left", "左移列"],
+  "右移列": ["Move column right", "右移列"],
+  "列左对齐": ["Align column left", "列左對齊"],
+  "左": ["Left", "左"],
+  "列居中": ["Center column", "列居中"],
+  "中": ["Center", "中"],
+  "列右对齐": ["Align column right", "列右對齊"],
+  "右": ["Right", "右"],
+  "复制表格 Markdown": ["Copy table as Markdown", "複製表格 Markdown"],
+  "删除表格": ["Delete table", "刪除表格"],
+  "删表": ["Delete", "刪表"],
+  "表格工具": ["Table tools", "表格工具"],
+  "没有可上传的本地图片。": ["No local images to upload.", "沒有可上傳的本地圖片。"],
+  "已取消上传，未更改引用。服务端可能已保存收到的图片。": [
+    "Upload canceled. References unchanged. The server may have saved images already received.",
+    "已取消上傳，未更改引用。服務端可能已儲存收到的圖片。"
+  ],
+  "文档已变化，未替换图片引用。": [
+    "Document changed. Image references unchanged.",
+    "文件已變化，未替換圖片引用。"
+  ],
+  "已替换 ": ["Replaced ", "已替換 "],
+  " 处图片引用。": [" image references.", " 處圖片引用。"],
+  "文档已变化，请重新选择图片。": [
+    "Document changed. Select image again.",
+    "文件已變化，請重新選擇圖片。"
+  ],
+  "请打开可编辑的文档。": ["Open an editable document.", "請開啟可編輯的文件。"],
+  "文档已变化，图片未插入。": [
+    "Document changed. Images not inserted.",
+    "文件已變化，圖片未插入。"
+  ],
+  "拖放打开失败：": ["Drop failed: ", "拖放開啟失敗："],
+  "启动失败：{0}": ["Startup failed: {0}", "啟動失敗：{0}"],
+  "从这一行开始，写下你的想法。": ["Start writing here.", "從這一行開始，寫下你的想法。"],
+  "Markdown 源码编辑器": ["Markdown source editor", "Markdown 原始碼編輯器"],
+  "没有可重新打开的文件。": ["No files to reopen.", "沒有可重新開啟的檔案。"],
+  "请等待保存完成再移窗。": ["Wait for save to finish before moving.", "請等待儲存完成再移窗。"],
+  "移窗失败 ": ["Transfer failed ", "移窗失敗 "],
+  "最近文件读取失败：{0}": ["Cannot read recent files: {0}", "最近檔案讀取失敗：{0}"],
+  "未命名.md": ["Untitled.md", "未命名.md"],
+  "新建文件夹": ["New Folder", "新建資料夾"],
+  "操作暂不可用。": ["Operation unavailable.", "操作暫不可用。"],
+  "操作失败 ": ["Operation failed ", "操作失敗 "],
+  "文档已改变，请重新搜索。": ["Document changed. Search again.", "文件已改變，請重新搜尋。"],
+  "当前状态无法替换。": ["Replacement unavailable.", "當前狀態無法替換。"],
+  "标签已改变或正忙，请重新搜索。": [
+    "Tab changed or busy. Search again.",
+    "標籤已改變或正忙，請重新搜尋。"
+  ],
+  "替换内容过大。": ["Replacement too large.", "替換內容過大。"],
+  "打开失败：{0}": ["Open failed: {0}", "開啟失敗：{0}"],
+  "最近文件清空失败：{0}": ["Cannot clear recent files: {0}", "最近檔案清空失敗：{0}"],
+  "请先保存修改并处理磁盘冲突，再选择编码重新打开。": [
+    "Save changes and resolve disk conflicts before reopening with another encoding.",
+    "請先儲存修改並處理磁碟衝突，再選擇編碼重新開啟。"
+  ],
+  "文件已在磁盘上更改，请核对后再选择编码。": [
+    "Disk file changed. Review before choosing encoding.",
+    "檔案已在磁碟上更改，請核對後再選擇編碼。"
+  ],
+  " 在重新打开期间有新输入，已保留当前内容。请核对后手动保存。": [
+    " New text entered during reopen. Current content preserved. Review and save manually.",
+    " 在重新開啟期間有新輸入，已保留當前內容。請核對後手動儲存。"
+  ],
+  " 在编辑期间发生外部修改，已保留当前内容。请核对后手动保存。": [
+    " External edits detected. Current content preserved. Review and save manually.",
+    " 在編輯期間發生外部修改，已保留當前內容。請核對後手動儲存。"
+  ],
+  "检查磁盘文件失败 ": ["Disk check failed ", "檢查磁碟檔案失敗 "],
+  "正在导出，请稍候。": ["Export in progress. Please wait.", "正在匯出，請稍候。"],
+  "已提交打印任务": ["Print job sent", "已提交列印任務"],
+  "已导出 ": ["Exported ", "已匯出 "],
+  " 项资源使用替代文本。": [" resources used fallback text.", " 項資源使用替代文本。"],
+  " 未能记住设置。": [" Settings could not be saved.", " 未能記住設定。"],
+  "导出失败。": ["Export failed.", "匯出失敗。"],
+  "保存回执与当前文档不符，已保留未保存状态。": [
+    "Save confirmation mismatch. Document remains unsaved.",
+    "儲存回執與當前文件不符，已保留未儲存狀態。"
+  ],
+  "副本已保存到 ": ["Copy saved to ", "副本已儲存到 "],
+  "保存失败：{0}": ["Save failed: {0}", "儲存失敗：{0}"],
+  "保存期间文档又有修改，请保存最新内容后再关闭。": [
+    "New changes during save. Save again before closing.",
+    "儲存期間文件又有修改，請儲存最新內容後再關閉。"
+  ],
+  "请等待移窗完成。": ["Wait for window transfer.", "請等待移窗完成。"],
+  "请先退出只读模式。": ["Exit read-only mode first.", "請先退出只讀模式。"],
+  "文档状态已改变，请重新打开历史版本。": [
+    "Document state changed. Reopen version history.",
+    "文件狀態已改變，請重新開啟歷史版本。"
+  ],
+  "请先保存文档，再查看历史版本。": [
+    "Save before viewing history.",
+    "請先儲存文件，再檢視歷史版本。"
+  ],
+  "请先选择单个范围。": ["Select one range first.", "請先選擇單個範圍。"],
+  "当前位置不支持此段落操作，请在正文、标题或列表中使用。": [
+    "Use this command in text, headings or lists.",
+    "當前位置不支援此段落操作，請在正文、標題或列表中使用。"
+  ],
+  "操作失败：{0}": ["Operation failed: {0}", "操作失敗：{0}"],
+  "工具栏": ["Toolbar", "工具欄"],
+  "状态栏": ["Status bar", "狀態列"],
+  "公式": ["Equation", "公式"],
+  "图表": ["Diagram", "圖表"],
+  "内嵌资源过大，请拆分文档。": [
+    "Embedded resources too large. Split the document.",
+    "內嵌資源過大，請拆分文件。"
+  ],
+  "应用挂载点不存在": ["Application mount missing", "應用掛載點不存在"],
+  "文档侧栏": ["Document sidebar", "文件側欄"],
+  "侧栏面板": ["Sidebar panels", "側欄面板"],
+  "工作文档": ["Workspace", "工作文件"],
+  "已打开文档": ["Open documents", "已開啟文件"],
+  "快速打开": ["Quick Open", "快速開啟"],
+  "有未保存修改": ["Unsaved changes", "有未儲存修改"],
+  "文档会显示在这里": ["Documents appear here", "文件會顯示在這裡"],
+  "主题与字体": ["Themes and Fonts", "主題與字型"],
+  "外观": ["Appearance", "外觀"],
+  "外观模式": ["Appearance mode", "外觀模式"],
+  "白天": ["Light", "白天"],
+  "夜间": ["Dark", "夜間"],
+  "跟随系统": ["System", "跟隨系統"],
+  "专注此刻，写下所想。": ["Make room for your thoughts.", "專注此刻，寫下所想。"],
+  "文件操作": ["File actions", "檔案操作"],
+  "新建": ["New", "新建"],
+  "打开文档": ["Open Document", "開啟文件"],
+  "打开": ["Open", "開啟"],
+  "保存文档": ["Save Document", "儲存文件"],
+  "另存为": ["Save As", "另存為"],
+  "常用格式": ["Formatting", "常用格式"],
+  "插入": ["Insert", "插入"],
+  "源码模式": ["Source Mode", "原始碼模式"],
+  "实时预览": ["Live Preview", "即時預覽"],
+  "文档标签": ["Document tabs", "文件標籤"],
+  "移到新窗口": ["Move to New Window", "移到新視窗"],
+  "将 {0} 移到新窗口": ["Move {0} to a new window", "將 {0} 移到新視窗"],
+  "关闭 {0}": ["Close {0}", "關閉 {0}"],
+  "检测到外部修改，自动保存已暂停。": [
+    "External changes detected. Autosave paused.",
+    "檢測到外部修改，自動儲存已暫停。"
+  ],
+  "文件已移动或删除，当前内容仍保留在编辑器中。": [
+    "File moved or deleted. Editor content preserved.",
+    "檔案已移動或刪除，當前內容仍保留在編輯器中。"
+  ],
+  "处理": ["Review", "處理"],
+  "正在上传图片": ["Uploading images", "正在上傳圖片"],
+  "取消上传": ["Cancel upload", "取消上傳"],
+  "关闭提示": ["Dismiss", "關閉提示"],
+  "图片目录 ·": ["Image folder ·", "圖片目錄 ·"],
+  "留一页，给新的想法。": ["A blank page for new ideas.", "留一頁，給新的想法。"],
+  "正在准备你的书写空间": ["Preparing your workspace", "正在準備你的書寫空間"],
+  "新建一份文档，或打开已有的 Markdown 文件。": [
+    "Create a document or open an existing Markdown file.",
+    "新建一份文件，或開啟已有的 Markdown 檔案。"
+  ],
+  "连接安全的本地文件服务…": ["Connecting to the local file service…", "連線安全的本地檔案服務…"],
+  "正在保存…": ["Saving…", "正在儲存…"],
+  "请手动保存": ["Save manually", "請手動儲存"],
+  "有未保存的修改": ["Unsaved changes", "有未儲存的修改"],
+  "所有修改已保存": ["All changes saved", "所有修改已儲存"],
+  "准备就绪": ["Ready", "準備就緒"],
+  "Typilex · Markdown 编辑器": ["Typilex · Markdown Editor", "Typilex · Markdown 編輯器"],
+  "自动保存 ·": ["Autosave ·", "自動儲存 ·"],
+  "历史版本": ["Version History", "歷史版本"],
+  "行": ["Ln", "行"],
+  "，列": [", Col", "，列"],
+  "转换全文换行方式，可撤销": ["Convert all line endings (undoable)", "轉換全文換行方式，可撤銷"],
+  "转换全文换行方式": ["Convert line endings", "轉換全文換行方式"],
+  "，含 BOM": [", with BOM", "，含 BOM"],
+  "，无 BOM": [", no BOM", "，無 BOM"],
+  "选择编码重新打开": ["Reopen with Encoding", "選擇編碼重新開啟"],
+  "请先保存文档": ["Save document first", "請先儲存文件"],
+  "文档缩放": ["Zoom", "文件縮放"],
+  "Markdown 源码": ["Markdown source", "Markdown 原始碼"],
+  "Markdown 实时预览": ["Markdown live preview", "Markdown 即時預覽"],
+  "无法保存设置。": ["Cannot save settings.", "無法儲存設定。"],
+  "自动保存": ["Autosave", "自動儲存"],
+  "仅保存已有路径的文档。历史版本恢复后，首次保存需手动确认。": [
+    "Only named documents are saved. Save manually once after restoring a version.",
+    "僅儲存已有路徑的文件。歷史版本恢復後，首次儲存需手動確認。"
+  ],
+  "保存时机": ["When to save", "儲存時機"],
+  "定时保存": ["Save periodically", "定時儲存"],
+  "窗口失去焦点时": ["When the window loses focus", "視窗失去焦點時"],
+  "每": ["Every", "每"],
+  "保存间隔（秒）": ["Save interval (seconds)", "儲存間隔（秒）"],
+  "秒保存一次": ["seconds", "秒儲存一次"],
+  "切换文档时保存": ["Save when switching documents", "切換文件時儲存"],
+  "正在应用…": ["Applying…", "正在應用…"],
+  "应用": ["Apply", "應用"],
+  " 秒": [" sec", " 秒"],
+  "失焦": ["Blur", "失焦"],
+  "切换": ["Switch", "切換"],
+  "关": ["Off", "關"],
+  "文件已移动或删除": ["File moved or deleted", "檔案已移動或刪除"],
+  "检测到外部修改": ["External changes detected", "檢測到外部修改"],
+  " 在原路径已找不到。编辑器保留了当前内容，可以另存到其他位置。": [
+    " is missing at the original path. Content preserved. Save As to another location.",
+    " 在原路徑已找不到。編輯器保留了當前內容，可以另存到其他位置。"
+  ],
+  " 在磁盘上有新版本。保留本地修改后，手动保存才会覆盖磁盘版本。载入磁盘版本可撤销。": [
+    " has a newer disk version. Keep local changes and save manually to overwrite it. Loading from disk is undoable.",
+    " 在磁碟上有新版本。保留本地修改後，手動儲存才會覆蓋磁碟版本。載入磁碟版本可撤銷。"
+  ],
+  "稍后处理": ["Later", "稍後處理"],
+  "载入磁盘版本": ["Load from Disk", "載入磁碟版本"],
+  "保留本地修改": ["Keep Local Changes", "保留本地修改"],
+  "搜索中": ["Searching", "搜尋中"],
+  "搜索完成": ["Search complete", "搜尋完成"],
+  "搜索失败": ["Search failed", "搜尋失敗"],
+  "结果已截断": ["Results truncated", "結果已截斷"],
+  "已取消": ["Canceled", "已取消"],
+  "可替换": ["Replaceable", "可替換"],
+  "跳过": ["Skip", "跳過"],
+  "已修改标签，可撤销": ["Tab edited, undo available", "已修改標籤，可撤銷"],
+  "已备份并保存": ["Backed up and saved", "已備份並儲存"],
+  "跳过 · ": ["Skipped · ", "跳過 · "],
+  "已处理 ": ["Processed ", "已處理 "],
+  "已取消 · ": ["Canceled · ", "已取消 · "],
+  "可替换 ": ["Can replace in ", "可替換 "],
+  " 个文件": [" files", " 個檔案"],
+  "搜索文件夹正文": ["Search folder contents", "搜尋資料夾正文"],
+  "搜索正文…": ["Search contents…", "搜尋正文…"],
+  "区分大小写": ["Match case", "區分大小寫"],
+  "正则": ["Regex", "正則"],
+  "停止": ["Stop", "停止"],
+  "刷新": ["Refresh", "重新整理"],
+  "文件夹替换文本": ["Replace in folder", "資料夾替換文本"],
+  "替换为…（按原文插入）": ["Replace with… (literal)", "替換為…（按原文插入）"],
+  "确认替换": ["Confirm replacement", "確認替換"],
+  "取消预览": ["Cancel preview", "取消預覽"],
+  "预览替换": ["Preview replacements", "預覽替換"],
+  " 处 ": [" matches ", " 處 "],
+  " · JS 降级": [" · JS fallback", " · JS 降級"],
+  "按行搜索，跳过隐藏项、链接和超过 16 MiB 的磁盘文件。": [
+    "Line search skips hidden items, links and disk files over 16 MiB.",
+    "按行搜尋，跳過隱藏項、連結和超過 16 MiB 的磁碟檔案。"
+  ],
+  "打开的标签可撤销，其他文件将备份后写入磁盘。": [
+    "Open tabs support undo. Other files are backed up before writing.",
+    "開啟的標籤可撤銷，其他檔案將備份後寫入磁碟。"
+  ],
+  "正文结果": ["Content results", "正文結果"],
+  " · 标签": [" · Tab", " · 標籤"],
+  "行 ·": ["Ln ·", "行 ·"],
+  "列": ["Col", "列"],
+  "删除匹配内容": ["Delete matches", "刪除匹配內容"],
+  "上一页": ["Previous page", "上一頁"],
+  "下一页": ["Next page", "下一頁"],
+  "请检查数值范围和附加参数。": [
+    "Check numeric ranges and extra arguments.",
+    "請檢查數值範圍和附加引數。"
+  ],
+  "无法保存导出设置。": ["Cannot save export settings.", "無法儲存匯出設定。"],
+  "导出与页面设置": ["Export and Page Setup", "匯出與頁面設定"],
+  "输出格式": ["Output format", "輸出格式"],
+  "纸张": ["Paper", "紙張"],
+  "四边页边距（毫米）": ["Margins (mm)", "四邊頁邊距（毫米）"],
+  "打印背景": ["Print backgrounds", "列印背景"],
+  "横向排版": ["Landscape", "橫向排版"],
+  "宽度（像素）": ["Width (px)", "寬度（畫素）"],
+  "最大高度 30,000 像素，最多 2,400 万像素。超长文档可改用分页 PDF。": [
+    "Up to 30,000 px high and 24 megapixels. Use paginated PDF for longer documents.",
+    "最大高度 30,000 畫素，最多 2,400 萬畫素。超長文件可改用分頁 PDF。"
+  ],
+  "附加参数": ["Extra arguments", "附加引數"],
+  "使用本机 Pandoc 3 或以上版本。可用参数包括 --standalone、--toc、--number-sections、--toc-depth=1 至 6、--wrap=auto、--wrap=none、--wrap=preserve 和 --columns=80。以空格分隔。": [
+    "Requires local Pandoc 3+. Separate options with spaces. Supports --standalone, --toc, --number-sections, --toc-depth=1 to 6, --wrap=auto, --wrap=none, --wrap=preserve and --columns=80.",
+    "使用本機 Pandoc 3 或以上版本。可用引數包括 --standalone、--toc、--number-sections、--toc-depth=1 至 6、--wrap=auto、--wrap=none、--wrap=preserve 和 --columns=80。以空格分隔。"
+  ],
+  "使用当前外观并内嵌主题。": ["Embed the current theme.", "使用當前外觀並內嵌主題。"],
+  "保留语义结构，省略主题样式。": [
+    "Preserve structure without theme styles.",
+    "保留語義結構，省略主題樣式。"
+  ],
+  "图片与图表嵌入文件。": ["Embed images and diagrams.", "圖片與圖表嵌入檔案。"],
+  "保存设置": ["Save Settings", "儲存設定"],
+  "导出…": ["Export…", "匯出…"],
+  "此项目不可访问，或链接形成循环、指向所选文件夹之外。": [
+    "Item inaccessible, circular link or link outside folder.",
+    "此專案不可訪問，或連結形成迴圈、指向所選資料夾之外。"
+  ],
+  "文件树面板": ["File tree panel", "檔案樹面板"],
+  "文件夹": ["Folder", "資料夾"],
+  "文件夹操作": ["Folder actions", "資料夾操作"],
+  "新建文件或文件夹": ["New File or Folder", "新建檔案或資料夾"],
+  "刷新文件树": ["Refresh files", "重新整理檔案樹"],
+  "选择一个文件夹，浏览本地文档。": [
+    "Choose a folder to browse local documents.",
+    "選擇一個資料夾，瀏覽本地文件。"
+  ],
+  "文件树过滤": ["File filter", "檔案樹過濾"],
+  "隐藏文件不可见": ["Hidden files excluded", "隱藏檔案不可見"],
+  "全部文件": ["All Files", "全部檔案"],
+  "自定义 glob": ["Custom glob", "自定義 glob"],
+  "文件 glob": ["File glob", "檔案 glob"],
+  "匹配相对路径；文件夹保留以供浏览。": [
+    "Match relative paths. Folders remain visible.",
+    "匹配相對路徑；資料夾保留以供瀏覽。"
+  ],
+  "目录超过 100,000 项，仅显示已读取部分。": [
+    "Over 100,000 items. Partial listing shown.",
+    "目錄超過 100,000 項，僅顯示已讀取部分。"
+  ],
+  "文件夹内容": ["Folder contents", "資料夾內容"],
+  "不可访问": ["Inaccessible", "不可訪問"],
+  "正在读取…": ["Reading…", "正在讀取…"],
+  "读取失败，可刷新重试。": ["Read failed. Refresh to retry.", "讀取失敗，可重新整理重試。"],
+  "没有匹配的文件。": ["No files match.", "沒有匹配的檔案。"],
+  "查找失败或超时，请简化表达式。": [
+    "Find failed or timed out. Simplify expression.",
+    "查詢失敗或超時，請簡化表示式。"
+  ],
+  "文档已变化，请重新查找。": ["Document changed. Find again.", "文件已變化，請重新查詢。"],
+  " 处": [" matches", " 處"],
+  "文内查找": ["Find in document", "文內查詢"],
+  "显示替换": ["Show replace", "顯示替換"],
+  "查找内容": ["Find text", "查詢內容"],
+  "正则表达式": ["Regular expression", "正規表示式"],
+  "仅选区": ["In selection", "僅選區"],
+  "选区已变化，请重新选择": ["Selection changed. Reselect", "選區已變化，請重新選擇"],
+  "查找中…": ["Finding…", "查詢中…"],
+  "结果已截断，请缩小范围": ["Results truncated. Narrow search", "結果已截斷，請縮小範圍"],
+  "无匹配": ["No matches", "無匹配"],
+  "上一处": ["Previous match", "上一處"],
+  "下一处": ["Next match", "下一處"],
+  "关闭查找": ["Close find", "關閉查詢"],
+  "替换内容": ["Replacement text", "替換內容"],
+  "替换为": ["Replace with", "替換為"],
+  "全部替换": ["Replace All", "全部替換"],
+  "图片操作": ["Image actions", "圖片操作"],
+  "复制图片": ["Copy Image", "複製圖片"],
+  "重新加载全部图片": ["Reload All Images", "重新載入全部圖片"],
+  "打开所在位置": ["Show in Folder", "開啟所在位置"],
+  "重命名图片…": ["Rename Image…", "重新命名圖片…"],
+  "移动图片…": ["Move Image…", "移動圖片…"],
+  "上传图片…": ["Upload Image…", "上傳圖片…"],
+  "转为 Markdown": ["Convert to Markdown", "轉為 Markdown"],
+  "转为 HTML": ["Convert to HTML", "轉為 HTML"],
+  "删除引用": ["Remove Reference", "刪除引用"],
+  "删除引用并移到回收站…": ["Remove Reference and Trash Image…", "刪除引用並移到回收站…"],
+  "无法读取许可清单。": ["Cannot read license list.", "無法讀取許可清單。"],
+  "正在读取许可…": ["Reading licenses…", "正在讀取許可…"],
+  "本地 Markdown 编辑器 · 无遥测": [
+    "Local Markdown editor · No telemetry",
+    "本地 Markdown 編輯器 · 無遙測"
+  ],
+  "搜索组件或许可": ["Search components or licenses", "搜尋元件或許可"],
+  "嵌入组件": ["Embedded components", "嵌入元件"],
+  "无匹配项": ["No matches", "無匹配項"],
+  "共": ["Total", "共"],
+  "项，包含构建中可能未用到的依赖。Chromium 通知见发行包的 LICENSES.chromium.html。": [
+    "entries, including potentially unused dependencies. See LICENSES.chromium.html in the distribution for Chromium notices.",
+    "項，包含構建中可能未用到的依賴。Chromium 通知見發行包的 LICENSES.chromium.html。"
+  ],
+  "大纲正在更新或输入法尚未确认，请稍后跳转。": [
+    "Outline updating or IME input pending. Try later.",
+    "大綱正在更新或輸入法尚未確認，請稍後跳轉。"
+  ],
+  "大纲面板": ["Outline panel", "大綱面板"],
+  "扁平大纲": ["Flat outline", "扁平大綱"],
+  "切换扁平大纲": ["Toggle flat outline", "切換扁平大綱"],
+  "扁平": ["Flat", "扁平"],
+  "折叠全部标题": ["Collapse all headings", "摺疊全部標題"],
+  "展开全部标题": ["Expand all headings", "展開全部標題"],
+  "正在更新大纲…": ["Updating outline…", "正在更新大綱…"],
+  "正在解析后续标题…": ["Parsing remaining headings…", "正在解析後續標題…"],
+  "文档大纲": ["Document outline", "文件大綱"],
+  "空标题": ["Empty heading", "空標題"],
+  "展开": ["Expand", "展開"],
+  "折叠": ["Collapse", "摺疊"],
+  "跳转到 ": ["Go to ", "跳轉到 "],
+  "未发现标题。": ["No headings found.", "未發現標題。"],
+  "正在读取标题…": ["Reading headings…", "正在讀取標題…"],
+  "打开文档后显示标题。": ["Open a document to see headings.", "開啟文件後顯示標題。"],
+  "重命名": ["Rename", "重新命名"],
+  "新建 Markdown 文件": ["New Markdown File", "新建 Markdown 檔案"],
+  "名称": ["Name", "名稱"],
+  "创建": ["Create", "建立"],
+  "通用": ["General", "通用"],
+  "编辑器": ["Editor", "編輯器"],
+  "更多设置": ["More", "更多設定"],
+  "关于": ["About", "關於"],
+  "偏好设置": ["Preferences", "偏好設定"],
+  "窗口样式（新窗口生效）": ["Window style (new windows)", "視窗樣式（新視窗生效）"],
+  "无缝": ["Seamless", "無縫"],
+  "经典": ["Classic", "經典"],
+  "默认侧边栏": ["Default sidebar", "預設側邊欄"],
+  "状态栏常显字数": ["Always show character count", "狀態列常顯字數"],
+  "以下入口会先应用当前设置。": [
+    "Opening these pages applies current settings.",
+    "以下入口會先應用當前設定。"
+  ],
+  "自动保存与文件切换": ["Autosave and file switching", "自動儲存與檔案切換"],
+  "缩进宽度": ["Indent width", "縮排寬度"],
+  "2 格": ["2 spaces", "2 格"],
+  "4 格": ["4 spaces", "4 格"],
+  "8 格": ["8 spaces", "8 格"],
+  "默认复制格式": ["Default copy format", "預設複製格式"],
+  "富文本": ["Rich Text", "富文本"],
+  "自动提示 Emoji": ["Auto-suggest emoji", "自動提示 Emoji"],
+  "自动配对括号和引号": ["Pair brackets and quotes", "自動配對括號和引號"],
+  "自动配对 Markdown 标记": ["Pair Markdown markers", "自動配對 Markdown 標記"],
+  "列表续写与缩进": ["Continue and indent lists", "列表續寫與縮排"],
+  "聚焦时显示块源码": ["Reveal block source on focus", "聚焦時顯示塊原始碼"],
+  "打字机模式下光标居中": ["Center cursor in typewriter mode", "打字機模式下游標居中"],
+  "标题样式": ["Heading style", "標題樣式"],
+  "井号标题": ["ATX", "井號標題"],
+  "下划线标题": ["Setext", "下劃線標題"],
+  "短横线": ["Dash", "短橫線"],
+  "星号": ["Asterisk", "星號"],
+  "递增": ["Increment", "遞增"],
+  "固定为 1": ["Always 1", "固定為 1"],
+  "严格模式": ["Strict mode", "嚴格模式"],
+  "行内公式": ["Inline math", "行內公式"],
+  "上标": ["Superscript", "上標"],
+  "下标": ["Subscript", "下標"],
+  "代码围栏行号": ["Fenced code line numbers", "程式碼圍欄行號"],
+  "插入图片时尽可能使用相对路径": ["Prefer relative image paths", "插入圖片時儘可能使用相對路徑"],
+  "将拖入的图片复制到图片目录": [
+    "Copy dropped images to image folder",
+    "將拖入的圖片複製到圖片目錄"
+  ],
+  "图片目录": ["Image folder", "圖片目錄"],
+  "剪贴板位图会写入此目录。文档中的 typora-copy-images-to 优先。": [
+    "Clipboard bitmaps go here. Document typora-copy-images-to takes priority.",
+    "剪貼簿點陣圖會寫入此目錄。文件中的 typora-copy-images-to 優先。"
+  ],
+  "图片上传方式": ["Image uploader", "圖片上傳方式"],
+  "自定义程序": ["Custom program", "自定義程式"],
+  "程序绝对路径": ["Absolute program path", "程式絕對路徑"],
+  "参数模板": ["Argument template", "引數模板"],
+  "使用 JSON 数组，将": ["Use a JSON array. Pass", "使用 JSON 陣列，將"],
+  "作为独立参数。程序每次处理一张图片，向标准输出写入图片网址。": [
+    "as a separate argument. Process one image at a time and print its URL to stdout.",
+    "作為獨立引數。程式每次處理一張圖片，向標準輸出寫入圖片網址。"
+  ],
+  "正在检测…": ["Checking…", "正在檢測…"],
+  "本地上传服务在线": ["Local uploader online", "本地上傳服務線上"],
+  "未检测到本地上传服务": ["No local service detected", "未檢測到本地上傳服務"],
+  "常用位置未发现桌面版": ["Desktop app missing from common locations", "常用位置未發現桌面版"],
+  "检测 PicGo / PicList": ["Detect PicGo / PicList", "檢測 PicGo / PicList"],
+  "本地服务 127.0.0.1:36677": ["Local service 127.0.0.1:36677", "本地服務 127.0.0.1:36677"],
+  "打开下列页面时会先应用当前设置。": [
+    "Opening these pages applies current settings.",
+    "開啟下列頁面時會先應用當前設定。"
+  ],
+  "快捷键": ["Keyboard Shortcuts", "快捷鍵"],
+  "恢复默认": ["Reset Defaults", "恢復預設"],
+  "关闭快速打开": ["Close Quick Open", "關閉快速開啟"],
+  "搜索文件名或路径": ["Search file name or path", "搜尋檔名或路徑"],
+  "输入文件名或路径…": ["Type file name or path…", "輸入檔名或路徑…"],
+  "文件夹内另有 ": ["Folder has ", "資料夾內另有 "],
+  " 个匹配 · 略过隐藏项和链接": [
+    " matches · Hidden items and links skipped",
+    " 個匹配 · 略過隱藏項和連結"
+  ],
+  " · 第 ": [" · Page ", " · 第 "],
+  " 页": [" ", " 頁"],
+  "文件匹配结果": ["Matching files", "檔案匹配結果"],
+  "未命名文档": ["Untitled document", "未命名文件"],
+  "已打开": ["Open", "已開啟"],
+  "最近": ["Recent", "最近"],
+  "没有匹配文件。可用 Ctrl+O 选择其他文档。": [
+    "No matching files. Ctrl+O to choose another document.",
+    "沒有匹配檔案。可用 Ctrl+O 選擇其他文件。"
+  ],
+  "↑↓ 选择 · Enter 打开": ["↑↓ Select · Enter Open", "↑↓ 選擇 · Enter 開啟"],
+  "清空最近文件": ["Clear Recent Files", "清空最近檔案"],
+  "无法预览此草稿。": ["Cannot preview draft.", "無法預覽此草稿。"],
+  "未能处理草稿，请稍后再试。": ["Cannot process draft. Try later.", "未能處理草稿，請稍後再試。"],
+  "恢复未保存的文档": ["Recover Unsaved Documents", "恢復未儲存的文件"],
+  "关闭恢复面板": ["Close recovery", "關閉恢復面板"],
+  "未保存的草稿": ["Unsaved drafts", "未儲存的草稿"],
+  "份记录不完整或损坏，已保留原件。": [
+    "incomplete or damaged records preserved.",
+    "份記錄不完整或損壞，已保留原件。"
+  ],
+  "草稿内容": ["Draft content", "草稿內容"],
+  "暂无待恢复的草稿。": ["No drafts to recover.", "暫無待恢復的草稿。"],
+  "找不到原文件，将恢复为未命名文档。": [
+    "Original missing. Will restore as untitled.",
+    "找不到原檔案，將恢復為未命名文件。"
+  ],
+  "原文件有变化": ["Original changed", "原檔案有變化"],
+  "查看内容": ["View content", "檢視內容"],
+  "磁盘版本": ["Disk version", "磁碟版本"],
+  "磁盘预览": ["Disk preview", "磁碟預覽"],
+  "草稿预览": ["Draft preview", "草稿預覽"],
+  "丢弃后无法找回此草稿。": [
+    "Discarding permanently removes this draft.",
+    "丟棄後無法找回此草稿。"
+  ],
+  "恢复后需手动保存。稍后可从文件菜单重新打开。": [
+    "Save manually after recovery. Reopen this panel from File.",
+    "恢復後需手動儲存。稍後可從檔案選單重新開啟。"
+  ],
+  "稍后": ["Later", "稍後"],
+  "确认丢弃": ["Confirm discard", "確認丟棄"],
+  "丢弃": ["Discard", "丟棄"],
+  "恢复草稿": ["Restore Draft", "恢復草稿"],
+  "搜索面板": ["Search panel", "搜尋面板"],
+  "搜索范围": ["Search scope", "搜尋範圍"],
+  "刷新文件名索引": ["Refresh file index", "重新整理檔名索引"],
+  "文件名": ["Filename", "檔名"],
+  "正文": ["Content", "正文"],
+  "搜索文件夹内的文件名": ["Search file names in folder", "搜尋資料夾內的檔名"],
+  "文件名或路径…": ["Filename or path…", "檔名或路徑…"],
+  "按名称和路径查找，跳过隐藏项和链接。": [
+    "Match names and paths. Hidden items and links skipped.",
+    "按名稱和路徑查詢，跳過隱藏項和連結。"
+  ],
+  "个匹配": ["matches", "個匹配"],
+  "文件名结果": ["Filename results", "檔名結果"],
+  "打开文件夹后，可查找文件名、路径或正文。": [
+    "Open a folder to search names, paths or content.",
+    "開啟資料夾後，可查詢檔名、路徑或正文。"
+  ],
+  "请检查 JSON 格式，标签和按键需要用双引号括起。": [
+    "Check JSON. Use double quotes for labels and keys.",
+    "請檢查 JSON 格式，標籤和按鍵需要用雙引號括起。"
+  ],
+  "按菜单名称配置 JSON。留空字符串可解除绑定，删除条目可恢复默认。": [
+    "Use menu names as JSON keys. An empty string unbinds. Delete an entry to reset.",
+    "按選單名稱配置 JSON。留空字串可解除繫結，刪除條目可恢復預設。"
+  ],
+  "搜索菜单": ["Search menu", "搜尋選單"],
+  "搜索菜单或按键": ["Search menu or shortcut", "搜尋選單或按鍵"],
+  "请先修正 JSON 格式。": ["Fix JSON first.", "請先修正 JSON 格式。"],
+  "点击左侧条目添加设置": ["Click an item on the left to add it", "點選左側條目新增設定"],
+  "快捷键 JSON": ["Shortcut JSON", "快捷鍵 JSON"],
+  "示例  {\"粗体\": \"Ctrl+Alt+B\"}": [
+    "Example  {\"Bold\": \"Ctrl+Alt+B\"}",
+    "示例  {\"粗體\": \"Ctrl+Alt+B\"}"
+  ],
+  "不含空白的字符数": ["Characters excluding spaces", "不含空白的字元數"],
+  "字": ["chars", "字"],
+  "正在统计…": ["Counting…", "正在統計…"],
+  "文档统计": ["Document statistics", "文件統計"],
+  "词数": ["Words", "詞數"],
+  "汉字": ["Han characters", "漢字"],
+  "字符": ["Characters", "字元"],
+  "不含空白": ["Without spaces", "不含空白"],
+  "行数": ["Lines", "行數"],
+  "按 Markdown 源码统计，词以空白分隔，换行计一个字符。": [
+    "Counts Markdown source. Whitespace separates words. Each line break counts once.",
+    "按 Markdown 原始碼統計，詞以空白分隔，換行計一個字元。"
+  ],
+  "统计": ["Stats", "統計"],
+  "快速大纲": ["Quick outline", "快速大綱"],
+  "白天主题": ["Light theme", "白天主題"],
+  "夜间主题": ["Dark theme", "夜間主題"],
+  "文件缺失，暂用默认主题": ["File missing, using default theme", "檔案缺失，暫用預設主題"],
+  "标准字体": ["Standard font", "標準字型"],
+  "衬线字体": ["Serif", "襯線字型"],
+  "无衬线字体": ["Sans serif", "無襯線字型"],
+  "等宽字体": ["Monospace", "等寬字型"],
+  "跟随衬线字体": ["Use serif font", "跟隨襯線字型"],
+  "正文字号（像素）": ["Text size (px)", "正文字號（畫素）"],
+  "自动": ["Auto", "自動"],
+  "正文宽度（像素）": ["Text width (px)", "正文寬度（畫素）"],
+  "字体留空使用默认值。将 CSS 放入主题文件夹即可热更新，夜间主题以 .dark.css 结尾。": [
+    "Leave fonts blank for defaults. CSS files in the themes folder reload automatically. Use .dark.css for dark themes.",
+    "字型留空使用預設值。將 CSS 放入主題資料夾即可熱更新，夜間主題以 .dark.css 結尾。"
+  ],
+  "打开主题文件夹": ["Open Themes Folder", "開啟主題資料夾"],
+  "无法读取历史版本。": ["Cannot read history.", "無法讀取歷史版本。"],
+  "无法打开此版本。": ["Cannot open version.", "無法開啟此版本。"],
+  "关闭历史版本": ["Close history", "關閉歷史版本"],
+  "保存前的版本": ["Versions before save", "儲存前的版本"],
+  "最近一次 · ": ["Latest · ", "最近一次 · "],
+  "字节": ["bytes", "位元組"],
+  "份记录不完整，已保留原文件。": [
+    "incomplete records. Original preserved.",
+    "份記錄不完整，已保留原檔案。"
+  ],
+  "历史内容": ["Previous content", "歷史內容"],
+  "预览编码": ["Preview encoding", "預覽編碼"],
+  "原编码或自动检测": ["Original or automatic", "原編碼或自動檢測"],
+  "版本预览": ["Version preview", "版本預覽"],
+  "暂无可用版本。下次保存修改时会保留原文件，最多保留 30 份。": [
+    "No versions yet. Up to 30 originals retained on subsequent saves.",
+    "暫無可用版本。下次儲存修改時會保留原檔案，最多保留 30 份。"
+  ],
+  "恢复正文和换行，保留当前编码。可撤销，保存后才写入磁盘。": [
+    "Restore text and line endings with current encoding. Undo available. Save to write to disk.",
+    "恢復正文和換行，保留當前編碼。可撤銷，儲存後才寫入磁碟。"
+  ],
+  "恢复到编辑器": ["Restore in Editor", "恢復到編輯器"],
+  "视图设置": ["View Settings", "檢視設定"],
+  "只读": ["Read Only", "只讀"],
+  "编辑与窗口": ["Editor and Window", "編輯與視窗"],
+  "全屏": ["Full Screen", "全屏"],
+  "请检查字体名称、字号与行宽。": [
+    "Check font names, size and width.",
+    "請檢查字型名稱、字號與行寬。"
+  ],
+  "无法启动文件名索引。": ["Cannot start file index.", "無法啟動檔名索引。"],
+  "正在读取文件夹…": ["Reading folder…", "正在讀取資料夾…"],
+  "已达到索引上限，仅列出部分文件。": [
+    "Index limit reached. Partial listing.",
+    "已達到索引上限，僅列出部分檔案。"
+  ],
+  "有 ": ["Could not read ", "有 "],
+  " 个项目未能读取。": [" items.", " 個專案未能讀取。"],
+  "素白": ["Snow", "素白"],
+  "薄雾": ["Mist", "薄霧"],
+  "印刷": ["Print", "印刷"],
+  "墨黑": ["Ink", "墨黑"],
+  "夜航": ["Nightfall", "夜航"],
+  "文档内部必须使用 LF 换行。": ["Document must use LF internally.", "文件內部必須使用 LF 換行。"],
+  "换行位置记录无效，请重试保存。": [
+    "Invalid line ending record. Retry save.",
+    "換行位置記錄無效，請重試儲存。"
+  ],
+  "HTML（当前主题）": ["HTML (current theme)", "HTML（當前主題）"],
+  "HTML（无主题）": ["HTML (unstyled)", "HTML（無主題）"],
+  "整页 PNG": ["Full page PNG", "整頁 PNG"],
+  "系统打印": ["System Print", "系統列印"],
+  "替换结果过大，请缩小范围。": [
+    "Replacement too large. Narrow scope.",
+    "替換結果過大，請縮小範圍。"
+  ],
+  "正则表达式无效。": ["Invalid regular expression.", "正規表示式無效。"],
+  "图表样式过大": ["Diagram styles too large", "圖表樣式過大"],
+  "图表标识无效": ["Invalid diagram ID", "圖表標識無效"],
+  "图表输出过大": ["Diagram output too large", "圖表輸出過大"],
+  "图表未生成 SVG": ["Diagram generated no SVG", "圖表未生成 SVG"],
+  "图表结构过于复杂": ["Diagram too complex", "圖表結構過於複雜"],
+  "图表标识重复": ["Duplicate diagram ID", "圖表標識重複"],
+  "粗体": ["Bold", "粗體"],
+  "斜体": ["Italic", "斜體"],
+  "下划线": ["Underline", "下劃線"],
+  "代码块": ["Code Block", "程式碼塊"],
+  "公式块": ["Math Block", "公式塊"],
+  "保留段内单换行": ["Preserve single line breaks", "保留段內單換行"],
+  "将 HTML br 显示为换行": ["Show HTML br as line breaks", "將 HTML br 顯示為換行"],
+  "正文首行缩进": ["Indent first line", "正文首行縮排"],
+  "一级标题": ["Heading 1", "一級標題"],
+  "二级标题": ["Heading 2", "二級標題"],
+  "三级标题": ["Heading 3", "三級標題"],
+  "四级标题": ["Heading 4", "四級標題"],
+  "五级标题": ["Heading 5", "五級標題"],
+  "六级标题": ["Heading 6", "六級標題"],
+  "无序列表": ["Bullet List", "無序列表"],
+  "有序列表": ["Ordered List", "有序列表"],
+  "任务列表": ["Task List", "任務列表"],
+  "ATX（# 标题）": ["ATX (# Heading)", "ATX（# 標題）"],
+  "下划线式（仅 H1/H2）": ["Setext (H1/H2 only)", "下劃線式（僅 H1/H2）"],
+  "递增编号": ["Increment numbers", "遞增編號"],
+  "全部使用 1.": ["Always 1.", "全部使用 1."],
+  "公式渲染结果过大": ["Math output too large", "公式渲染結果過大"],
+  "公式结构过于复杂": ["Math too complex", "公式結構過於複雜"],
+  "{{0} 个字段}": ["{{0} fields}", "{{0} 個欄位}"],
+  "[{0} 项]": ["[{0} items]", "[{0} 項]"],
+  "值": ["Value", "值"],
+  "删除线": ["Strikethrough", "刪除線"],
+  "围栏代码": ["Fenced Code", "圍欄程式碼"],
+  "自动链接": ["Autolinks", "自動連結"],
+  "块公式": ["Display math", "塊公式"],
+  "脚注": ["Footnotes", "腳註"],
+  "Emoji 语法": ["Emoji syntax", "Emoji 語法"],
+  "引用链接": ["Reference links", "引用連結"],
+  "HTML 行内样式与块": ["HTML inline styles and blocks", "HTML 行內樣式與塊"],
+  "Mermaid 与 ZenUML": ["Mermaid and ZenUML", "Mermaid 與 ZenUML"],
+  "提示块": ["Alerts", "提示塊"],
+  "请使用 Ctrl 加字母、数字或标点，或使用功能键。": [
+    "Use Ctrl with letters, numbers or punctuation, or a function key.",
+    "請使用 Ctrl 加字母、數字或標點，或使用功能鍵。"
+  ],
+  "快捷键配置应为 JSON 对象。": [
+    "Shortcut configuration must be a JSON object.",
+    "快捷鍵配置應為 JSON 物件。"
+  ],
+  "无法识别快捷键设置「": ["Unknown shortcut “", "無法識別快捷鍵設定「"],
+  "系统操作": ["System action", "系統操作"],
+  "关闭窗口": ["Close Window", "關閉視窗"],
+  "快捷键冲突，": ["Shortcut conflict, ", "快捷鍵衝突，"],
+  " 同时分配给「": [" assigned to both “", " 同時分配給「"],
+  "」和「": ["” and “", "」和「"]
+}

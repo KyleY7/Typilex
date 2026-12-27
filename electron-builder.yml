@@ -1,0 +1,54 @@
+appId: org.myeditor.desktop
+productName: Typilex
+directories:
+  output: dist
+files:
+  - out/**
+  - '!out/**/*.map'
+  - '!out/native/**'
+  - package.json
+  - licenses/**
+  - dictionaries/**
+asar: true
+win:
+  extraResources:
+    - from: out/native/rg.exe
+      to: native/rg.exe
+    - from: out/native/windows-directory.exe
+      to: native/windows-directory.exe
+  target:
+    - target: nsis
+      arch: [x64]
+  executableName: Typilex
+nsis:
+  include: scripts/associations.nsh
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: false
+  createStartMenuShortcut: true
+  runAfterFinish: false
+artifactName: Typilex-${version}-${os}-${arch}.${ext}
+mac:
+  fileAssociations:
+    - ext: [md, markdown]
+      name: Markdown
+      role: Editor
+      rank: Alternate
+  extraResources:
+    - from: out/native/rg
+      to: native/rg
+    - from: out/native/posix-move
+      to: native/posix-move
+  target: [dmg]
+  category: public.app-category.productivity
+linux:
+  mimeTypes: [text/markdown, text/x-markdown]
+  executableArgs: ['%F']
+  extraResources:
+    - from: out/native/rg
+      to: native/rg
+    - from: out/native/posix-move
+      to: native/posix-move
+  target: [AppImage]
+  category: Office

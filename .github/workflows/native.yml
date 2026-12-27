@@ -1,0 +1,73 @@
+name: Native release checks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    timeout-minutes: 16
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            arch: arm64
+          - os: ubuntu-22.04
+            arch: x64
+    runs-on: ${{ matrix.os }}
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check native architecture
+        run: |
+          uname -a
+          test "$(node -p process.arch)" = "${{ matrix.arch }}"
+      - run: npm ci
+      - run: npm run runtime:install
+      - run: npm run build
+      - name: Install from disk image
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          npx --no-install electron-builder --mac dmg --arm64 --publish never
+          shasum -a 256 dist/*.dmg
+          mount="$RUNNER_TEMP/typilex-volume"
+          hdiutil attach dist/*.dmg -readonly -nobrowse -mountpoint "$mount"
+          trap 'hdiutil detach "$mount"' EXIT
+          mkdir -p "$HOME/Applications"
+          app="$HOME/Applications/Typilex.app"
+          test ! -e "$app"
+          ditto "$mount/Typilex.app" "$app"
+          plutil -extract CFBundleDocumentTypes json -o - "$app/Contents/Info.plist" | grep markdown
+          file "$app/Contents/MacOS/Typilex" | grep arm64
+          test -x "$app/Contents/Resources/native/posix-move"
+          test -x "$app/Contents/Resources/native/rg"
+          echo "MYEDITOR_EXECUTABLE=$app/Contents/MacOS/Typilex" >> "$GITHUB_ENV"
+      - name: Install AppImage in the user Applications folder
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          npx --no-install electron-builder --linux AppImage --x64 --publish never
+          sha256sum dist/*.AppImage
+          app="$HOME/Applications/Typilex.AppImage"
+          test ! -e "$app"
+          install -Dm755 dist/*.AppImage "$app"
+          cd "$RUNNER_TEMP"
+          "$app" --appimage-extract > /dev/null
+          grep 'text/markdown' squashfs-root/*.desktop
+          test -x squashfs-root/resources/native/posix-move
+          test -x squashfs-root/resources/native/rg
+          echo "APPIMAGE_EXTRACT_AND_RUN=1" >> "$GITHUB_ENV"
+          echo "MYEDITOR_EXECUTABLE=$app" >> "$GITHUB_ENV"
+      - name: Check installed sandbox, editor, settings, language, CLI and file operations
+        run: |
+          set -euo pipefail
+          runner=()
+          if [[ "$RUNNER_OS" == Linux ]]; then runner=(xvfb-run --auto-servernum); fi
+          "${runner[@]}" npx --no-install playwright test m0.spec m6-locale m6-launch m6-licenses m3-path-actions --reporter=list --max-failures=3

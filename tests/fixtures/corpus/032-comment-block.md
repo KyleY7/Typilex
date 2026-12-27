@@ -1,0 +1,5 @@
+<!-- block
+second line
+-->
+
+body

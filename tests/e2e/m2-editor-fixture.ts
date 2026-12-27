@@ -1,0 +1,61 @@
+import { test as base, expect, type Page } from '@playwright/test';
+import { launchNativeEditor } from './native-electron';
+import { finishDesktopTrace, type RunningEditor } from './electron-helpers';
+
+export { expect };
+export const test = base.extend<{ editor: RunningEditor }>({
+  // eslint-disable-next-line no-empty-pattern
+  editor: async ({}, use, info) => {
+    const editor = await launchNativeEditor();
+    const errors: string[] = [];
+    editor.page.on('pageerror', (error) => errors.push(error.message));
+    editor.page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(message.text());
+    });
+    await editor.app.context().tracing.start({ screenshots: true, snapshots: true, sources: true });
+    try {
+      await use(editor);
+    } finally {
+      try {
+        if (!editor.page.isClosed())
+          await editor.page.screenshot({ path: info.outputPath('editor.png') });
+        if (errors.length) {
+          await info.attach('renderer-errors', {
+            body: JSON.stringify(errors),
+            contentType: 'application/json',
+          });
+          const path = info.outputPath('runtime-error-trace.zip');
+          await editor.app.context().tracing.stop({ path });
+          await info.attach('runtime-error-trace', { path, contentType: 'application/zip' });
+        } else await finishDesktopTrace(editor, info);
+        expect(errors).toEqual([]);
+      } finally {
+        await editor.close();
+      }
+    }
+  },
+});
+/** Read-only observation of CM's one source document, never a mutation backdoor. */
+export async function editorSnapshot(page: Page) {
+  return page.locator('.cm-content').evaluate((element) => {
+    const state = (
+      element as HTMLElement & {
+        cmTile?: {
+          root?: {
+            view?: {
+              state: {
+                doc: { toString(): string };
+                selection: { ranges: Array<{ anchor: number; head: number }> };
+              };
+            };
+          };
+        };
+      }
+    ).cmTile?.root?.view?.state;
+    if (!state) throw new Error('CodeMirror state unavailable');
+    return {
+      source: state.doc.toString(),
+      ranges: state.selection.ranges.map(({ anchor, head }) => ({ anchor, head })),
+    };
+  });
+}

@@ -1,0 +1,1179 @@
+{
+  "version": 1,
+  "encoding": "UTF-8",
+  "cases": [
+    {
+      "id": "001",
+      "file": "001-empty.md",
+      "category": "text",
+      "nodes": [
+        "Document"
+      ],
+      "absent": [],
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "002",
+      "file": "002-plain-ascii.md",
+      "category": "text",
+      "nodes": [
+        "Paragraph"
+      ],
+      "absent": [],
+      "bytes": 37,
+      "sha256": "10539524c00ab4ba1b4858f1bd671909a02043dd8bdf558c2f76858b0686c513"
+    },
+    {
+      "id": "003",
+      "file": "003-unicode-codepoints.md",
+      "category": "unicode",
+      "nodes": [
+        "Paragraph"
+      ],
+      "absent": [],
+      "bytes": 31,
+      "sha256": "cd6c02687afa04becf7d331715a5c2c870fa9f744b2759e96dfba0889842a377"
+    },
+    {
+      "id": "004",
+      "file": "004-combining-marks.md",
+      "category": "unicode",
+      "nodes": [
+        "Paragraph"
+      ],
+      "absent": [],
+      "bytes": 26,
+      "sha256": "222cd51e537cce57e20200e0b6fd763a15864f99558f083bdfeec9b5710a50b9"
+    },
+    {
+      "id": "005",
+      "file": "005-atx-levels.md",
+      "category": "headings",
+      "nodes": [
+        "ATXHeading1",
+        "ATXHeading2",
+        "ATXHeading3",
+        "ATXHeading4",
+        "ATXHeading5",
+        "ATXHeading6"
+      ],
+      "absent": [],
+      "bytes": 60,
+      "sha256": "c54954882aad27ba25f0cd0992241bae80e6366028f0ea8342b8ae23bca9fd55"
+    },
+    {
+      "id": "006",
+      "file": "006-atx-closing.md",
+      "category": "headings",
+      "nodes": [
+        "ATXHeading2",
+        "HeaderMark"
+      ],
+      "absent": [],
+      "bytes": 27,
+      "sha256": "07e76bd3157055092e8e4f92cb8437700c7f56a5fc925c3de9ab51b7f813ce3b"
+    },
+    {
+      "id": "007",
+      "file": "007-setext-one.md",
+      "category": "headings",
+      "nodes": [
+        "SetextHeading1"
+      ],
+      "absent": [],
+      "bytes": 25,
+      "sha256": "24e4d1b11d7df02aea71c18b1dfe8496db79b3dc1e216b168c2c850c97d43e95"
+    },
+    {
+      "id": "008",
+      "file": "008-setext-two.md",
+      "category": "headings",
+      "nodes": [
+        "SetextHeading2"
+      ],
+      "absent": [],
+      "bytes": 26,
+      "sha256": "5185808868aa73092f14073b187645661f37158ff52aac0a8e5ab93d78f55eab"
+    },
+    {
+      "id": "009",
+      "file": "009-strict-heading-literal.md",
+      "category": "invalid",
+      "nodes": [
+        "Paragraph"
+      ],
+      "absent": [
+        "ATXHeading1"
+      ],
+      "bytes": 33,
+      "sha256": "ca3f77450a1ac4694a824fc4005e96bb1f96b207efaf69e32023fb9260c70a2b"
+    },
+    {
+      "id": "010",
+      "file": "010-quoted-setext.md",
+      "category": "headings",
+      "nodes": [
+        "Blockquote",
+        "SetextHeading1"
+      ],
+      "absent": [],
+      "bytes": 29,
+      "sha256": "557cf3a3408a0d77b47277f2bf247bf6800472cff3460ac2f99d83f0104e6949"
+    },
+    {
+      "id": "011",
+      "file": "011-strong-stars.md",
+      "category": "inline",
+      "nodes": [
+        "StrongEmphasis"
+      ],
+      "absent": [],
+      "bytes": 24,
+      "sha256": "92ed27da43bacab2194e7de0b5c7bd334303c1e32e061c68b5ed2507e8c942e9"
+    },
+    {
+      "id": "012",
+      "file": "012-strong-underscores.md",
+      "category": "inline",
+      "nodes": [
+        "StrongEmphasis"
+      ],
+      "absent": [],
+      "bytes": 24,
+      "sha256": "b30ec5f2054acf05f9ffeadcd86455773ed9c02155a5ea3d095204b8f19aec83"
+    },
+    {
+      "id": "013",
+      "file": "013-emphasis.md",
+      "category": "inline",
+      "nodes": [
+        "Emphasis"
+      ],
+      "absent": [],
+      "bytes": 24,
+      "sha256": "403c8b4adff97c42ed12063f8634be4df1f0755aea1b9af4aab69cfa0e8a9cef"
+    },
+    {
+      "id": "014",
+      "file": "014-nested-emphasis.md",
+      "category": "inline",
+      "nodes": [
+        "StrongEmphasis",
+        "Emphasis"
+      ],
+      "absent": [],
+      "bytes": 39,
+      "sha256": "d8debaafac984dec51311fd509803bd5dddf32929099e8e36061c28ca27442f5"
+    },
+    {
+      "id": "015",
+      "file": "015-intraword-underscores.md",
+      "category": "inline",
+      "nodes": [
+        "Paragraph"
+      ],
+      "absent": [
+        "Emphasis"
+      ],
+      "bytes": 34,
+      "sha256": "66721ee89086580c8fb920a4e0d008d0b7caa2322d29a77176978d29990fe18e"
+    },
+    {
+      "id": "016",
+      "file": "016-strike.md",
+      "category": "extensions",
+      "nodes": [
+        "Strikethrough"
+      ],
+      "absent": [],
+      "bytes": 25,
+      "sha256": "5cad2ab68fb5af8c2184f5435fc1c1eb60ceaefa068a21b53725c46c391988a5"
+    },
+    {
+      "id": "017",
+      "file": "017-highlight.md",
+      "category": "extensions",
+      "nodes": [
+        "Highlight"
+      ],
+      "absent": [],
+      "bytes": 27,
+      "sha256": "a4987538d566e16295354f37f0f22a445316d631fcbe9738348ad54cc7c92c9f"
+    },
+    {
+      "id": "018",
+      "file": "018-subscript.md",
+      "category": "extensions",
+      "nodes": [
+        "Subscript"
+      ],
+      "absent": [],
+      "bytes": 23,
+      "sha256": "1f91d64cb5c7677c1afb54bbe8e42b1349ae321734bce8a0dec5d7d2be09d07a"
+    },
+    {
+      "id": "019",
+      "file": "019-superscript.md",
+      "category": "extensions",
+      "nodes": [
+        "Superscript"
+      ],
+      "absent": [],
+      "bytes": 24,
+      "sha256": "eaa2d36a5f86cd77eb5308eec7f06d659d7a9eb93d854407ab9bd209c37a71b9"
+    },
+    {
+      "id": "020",
+      "file": "020-inline-code.md",
+      "category": "code",
+      "nodes": [
+        "InlineCode"
+      ],
+      "absent": [
+        "StrongEmphasis"
+      ],
+      "bytes": 30,
+      "sha256": "699a9b31e805e7c364d79a1c03533cd0e330796460013fdf8c03f6dad26164fb"
+    },
+    {
+      "id": "021",
+      "file": "021-code-backticks.md",
+      "category": "code",
+      "nodes": [
+        "InlineCode"
+      ],
+      "absent": [],
+      "bytes": 31,
+      "sha256": "4885c221e4e87909208d20ab803d83df1be53952e38e7ea48772be1bfe38dbdc"
+    },
+    {
+      "id": "022",
+      "file": "022-code-padding.md",
+      "category": "code",
+      "nodes": [
+        "InlineCode"
+      ],
+      "absent": [],
+      "bytes": 30,
+      "sha256": "37a8c657ed32bfbce1623e8ed6be4c35a6dd26d0be703bd3a0d726d3e758565b"
+    },
+    {
+      "id": "023",
+      "file": "023-escaped-markers.md",
+      "category": "escapes",
+      "nodes": [
+        "Escape"
+      ],
+      "absent": [
+        "Emphasis",
+        "InlineCode"
+      ],
+      "bytes": 32,
+      "sha256": "da0d4a2d0376428a6c4a31dfde1a16df2c4d260a861ae09638f1971ab3a03a0a"
+    },
+    {
+      "id": "024",
+      "file": "024-entities.md",
+      "category": "escapes",
+      "nodes": [
+        "Entity"
+      ],
+      "absent": [],
+      "bytes": 36,
+      "sha256": "87cab8198e877a531161b1391b0dc4821f18715566856e33f4e55ccea45bdaf2"
+    },
+    {
+      "id": "025",
+      "file": "025-hard-break-spaces.md",
+      "category": "breaks",
+      "nodes": [
+        "HardBreak"
+      ],
+      "absent": [],
+      "bytes": 15,
+      "sha256": "4317f6b2575abbeaf03756ff3814c49d676c4e8a807ffb6cdafb29454feb4971"
+    },
+    {
+      "id": "026",
+      "file": "026-hard-break-backslash.md",
+      "category": "breaks",
+      "nodes": [
+        "HardBreak"
+      ],
+      "absent": [],
+      "bytes": 14,
+      "sha256": "677947be8464899ae62da6ac9b9e51cb5b8ddd3cfafd1d2a8f60ed72ea807750"
+    },
+    {
+      "id": "027",
+      "file": "027-soft-break.md",
+      "category": "breaks",
+      "nodes": [
+        "Paragraph"
+      ],
+      "absent": [
+        "HardBreak"
+      ],
+      "bytes": 13,
+      "sha256": "dbea9325179efe46ea2add94f7b6b745ca983fabb208dc6d34aa064623d7ee23"
+    },
+    {
+      "id": "028",
+      "file": "028-html-br.md",
+      "category": "html",
+      "nodes": [
+        "HTMLTag"
+      ],
+      "absent": [],
+      "bytes": 31,
+      "sha256": "34ae369c8ce3acf4cd55b0bfe8bcd28017f534206d9ed2d8c5e58172c8e2e025"
+    },
+    {
+      "id": "029",
+      "file": "029-html-style.md",
+      "category": "html",
+      "nodes": [
+        "HTMLTag"
+      ],
+      "absent": [],
+      "bytes": 48,
+      "sha256": "f63801205235f6c834892b6885587c2508233dbb0beb2802f6c70ada17a9538a"
+    },
+    {
+      "id": "030",
+      "file": "030-html-keyboard.md",
+      "category": "html",
+      "nodes": [
+        "HTMLTag"
+      ],
+      "absent": [],
+      "bytes": 45,
+      "sha256": "ebfc2f92fc461a14f076dfff238e224553d6828c4a9389438e81c6ae5fac841e"
+    },
+    {
+      "id": "031",
+      "file": "031-comment-inline.md",
+      "category": "html",
+      "nodes": [
+        "Comment"
+      ],
+      "absent": [],
+      "bytes": 34,
+      "sha256": "d38892305ee5c21584c12aba01309e457b7280b58ea81320f1a9bef67695993c"
+    },
+    {
+      "id": "032",
+      "file": "032-comment-block.md",
+      "category": "html",
+      "nodes": [
+        "CommentBlock"
+      ],
+      "absent": [],
+      "bytes": 33,
+      "sha256": "137d12419c593b1b1642acd50cfcf49e8b5b15b7917b8e06fe78daa92f1ea333"
+    },
+    {
+      "id": "033",
+      "file": "033-raw-html-block.md",
+      "category": "html",
+      "nodes": [
+        "HTMLBlock"
+      ],
+      "absent": [],
+      "bytes": 52,
+      "sha256": "09645f7262fc5c53ae435c592cecafa44b7b78ba9a230ca0bcb52ec01d4294d9"
+    },
+    {
+      "id": "034",
+      "file": "034-broken-html.md",
+      "category": "invalid",
+      "nodes": [
+        "HTMLTag"
+      ],
+      "absent": [],
+      "bytes": 25,
+      "sha256": "0d5bc983f52b9652f5e5df90a703c20e643cae8a0978ae909387bc7bf693d41e"
+    },
+    {
+      "id": "035",
+      "file": "035-link-inline.md",
+      "category": "links",
+      "nodes": [
+        "Link",
+        "Emphasis"
+      ],
+      "absent": [],
+      "bytes": 51,
+      "sha256": "21915395a761760ba1928283005b7ff283629aa1f19338d2554cb08e8ff8baf1"
+    },
+    {
+      "id": "036",
+      "file": "036-link-empty-target.md",
+      "category": "links",
+      "nodes": [
+        "Link"
+      ],
+      "absent": [],
+      "bytes": 26,
+      "sha256": "dc6ed88b0d231b31011b66bd6d42d2dcea5e365256ff678f7bf836a50a6dbf9d"
+    },
+    {
+      "id": "037",
+      "file": "037-link-title-escapes.md",
+      "category": "links",
+      "nodes": [
+        "Link",
+        "LinkTitle"
+      ],
+      "absent": [],
+      "bytes": 31,
+      "sha256": "bf5e2013406f36d8dd3d57c7042c44956c7d75a51495b67569b3d17c41309906"
+    },
+    {
+      "id": "038",
+      "file": "038-link-angle-target.md",
+      "category": "links",
+      "nodes": [
+        "Link",
+        "URL"
+      ],
+      "absent": [],
+      "bytes": 19,
+      "sha256": "d8053a8e9502348d40567e7d6d46fdda6c03be474440637fb7e9ad37629e46b8"
+    },
+    {
+      "id": "039",
+      "file": "039-autolink-angle.md",
+      "category": "links",
+      "nodes": [
+        "Autolink"
+      ],
+      "absent": [],
+      "bytes": 55,
+      "sha256": "4732586108e6f6999e94664e9c9a7663ceb945b56f2c842e5d1d42b3e294462f"
+    },
+    {
+      "id": "040",
+      "file": "040-autolink-bare.md",
+      "category": "links",
+      "nodes": [
+        "URL"
+      ],
+      "absent": [],
+      "bytes": 41,
+      "sha256": "61a57bb04ef8e2567667628cdcc4a16cd65a406e78ecd2e7d588816cb51964d5"
+    },
+    {
+      "id": "041",
+      "file": "041-autolink-www-mail.md",
+      "category": "links",
+      "nodes": [
+        "URL"
+      ],
+      "absent": [],
+      "bytes": 45,
+      "sha256": "0c42461020c1d9e605f6af2e370aedb27c3019838b7433998659363042338e55"
+    },
+    {
+      "id": "042",
+      "file": "042-reference-full.md",
+      "category": "references",
+      "nodes": [
+        "Link",
+        "LinkReference"
+      ],
+      "absent": [],
+      "bytes": 29,
+      "sha256": "2292f13aa6cd7ba8c5a2e10f0c606e0ecf72568f7dea2f296290c8a191ead0a9"
+    },
+    {
+      "id": "043",
+      "file": "043-reference-collapsed.md",
+      "category": "references",
+      "nodes": [
+        "Link",
+        "LinkReference"
+      ],
+      "absent": [],
+      "bytes": 29,
+      "sha256": "141df3624f3e8629d9f18207408f953686e1f30b8960797351e4d2960d774763"
+    },
+    {
+      "id": "044",
+      "file": "044-reference-shortcut.md",
+      "category": "references",
+      "nodes": [
+        "Link",
+        "LinkReference"
+      ],
+      "absent": [],
+      "bytes": 32,
+      "sha256": "7b86af08386ad99e385fe11f5f4b68c3e705117c1490367b995f020e8006d14c"
+    },
+    {
+      "id": "045",
+      "file": "045-reference-unicode.md",
+      "category": "references",
+      "nodes": [
+        "Link",
+        "LinkReference"
+      ],
+      "absent": [],
+      "bytes": 32,
+      "sha256": "4f1cc9efd489c189b4f1b1687b48ec6bffddeaf28224632cb355366f6cc9cc73"
+    },
+    {
+      "id": "046",
+      "file": "046-reference-duplicate.md",
+      "category": "references",
+      "nodes": [
+        "Link",
+        "LinkReference"
+      ],
+      "absent": [],
+      "bytes": 36,
+      "sha256": "68ce5326319231001b224923d6094ad5bee7421af3fc7e7c4f4635192636cd50"
+    },
+    {
+      "id": "047",
+      "file": "047-reference-undefined.md",
+      "category": "invalid",
+      "nodes": [
+        "Link"
+      ],
+      "absent": [
+        "LinkReference"
+      ],
+      "bytes": 29,
+      "sha256": "d1918a755598ad580a40b211998f62b58aa677e13ebb0fc498e8504ee1e3d473"
+    },
+    {
+      "id": "048",
+      "file": "048-reference-multiline.md",
+      "category": "references",
+      "nodes": [
+        "Link",
+        "LinkReference"
+      ],
+      "absent": [],
+      "bytes": 49,
+      "sha256": "fb6ee1b09b232417c61a3a0216bcde397338ebcd7bfc0c882b1fb15a280f328d"
+    },
+    {
+      "id": "049",
+      "file": "049-image-inline.md",
+      "category": "images",
+      "nodes": [
+        "Image"
+      ],
+      "absent": [],
+      "bytes": 44,
+      "sha256": "b217b3e238165091ce67d9a0cce567be43b9d8de662e71429d4f98f5e1f14715"
+    },
+    {
+      "id": "050",
+      "file": "050-image-reference.md",
+      "category": "images",
+      "nodes": [
+        "Image",
+        "LinkReference"
+      ],
+      "absent": [],
+      "bytes": 44,
+      "sha256": "8f18a5c62b4161e498b76a6c70430e45e7154f9997c2e3a73c72a2e1864ed55f"
+    },
+    {
+      "id": "051",
+      "file": "051-image-nested.md",
+      "category": "images",
+      "nodes": [
+        "Image"
+      ],
+      "absent": [],
+      "bytes": 58,
+      "sha256": "d6951ebff7a18a2caab422d11c2d5518073d5b7016fcb8628db819ad2bdafdfb"
+    },
+    {
+      "id": "052",
+      "file": "052-image-empty-alt.md",
+      "category": "images",
+      "nodes": [
+        "Image"
+      ],
+      "absent": [],
+      "bytes": 24,
+      "sha256": "b15018e67706fd99b6bebfeaeb05390e9cf8908fe8567c7c1ef9f68f79acd86d"
+    },
+    {
+      "id": "053",
+      "file": "053-bullet-dash.md",
+      "category": "lists",
+      "nodes": [
+        "BulletList",
+        "ListItem"
+      ],
+      "absent": [],
+      "bytes": 17,
+      "sha256": "46fa958c9ce8619e7afdd7c73630cd3168d434d867bb5b4d27dfaf4ff4ebae09"
+    },
+    {
+      "id": "054",
+      "file": "054-bullet-star-plus.md",
+      "category": "lists",
+      "nodes": [
+        "BulletList",
+        "ListItem"
+      ],
+      "absent": [],
+      "bytes": 15,
+      "sha256": "7ea6d87f9a860bdba8cfcb697be61430bb43c59718cddf62c4ca67a67ccdd807"
+    },
+    {
+      "id": "055",
+      "file": "055-ordered-start.md",
+      "category": "lists",
+      "nodes": [
+        "OrderedList"
+      ],
+      "absent": [],
+      "bytes": 19,
+      "sha256": "0e0e064214a9ff5f788473482bb07d122bdcbd53dda2e809275191ad5dda5af3"
+    },
+    {
+      "id": "056",
+      "file": "056-ordered-ones.md",
+      "category": "lists",
+      "nodes": [
+        "OrderedList"
+      ],
+      "absent": [],
+      "bytes": 23,
+      "sha256": "46565be7074d59186d636d01970f887ed7c15e75e2adb525d03eab6a0d0db44a"
+    },
+    {
+      "id": "057",
+      "file": "057-nested-lists.md",
+      "category": "lists",
+      "nodes": [
+        "BulletList",
+        "OrderedList"
+      ],
+      "absent": [],
+      "bytes": 36,
+      "sha256": "af13377caa8d3b5b2ee1131c31941bcea9e66415c569878d77cf4afc601187a6"
+    },
+    {
+      "id": "058",
+      "file": "058-loose-list.md",
+      "category": "lists",
+      "nodes": [
+        "BulletList",
+        "Paragraph"
+      ],
+      "absent": [],
+      "bytes": 54,
+      "sha256": "36270774e4d283cad43c9d9fe5d4be517ccfbc60bb99cc68f66c6c1976940fd3"
+    },
+    {
+      "id": "059",
+      "file": "059-task-unchecked.md",
+      "category": "tasks",
+      "nodes": [
+        "Task",
+        "TaskMarker"
+      ],
+      "absent": [],
+      "bytes": 22,
+      "sha256": "d02a33d8745663e058d24141d590d6436ae9348c384557a40e97125ae1c5f403"
+    },
+    {
+      "id": "060",
+      "file": "060-task-checked.md",
+      "category": "tasks",
+      "nodes": [
+        "TaskMarker"
+      ],
+      "absent": [],
+      "bytes": 27,
+      "sha256": "09ea43ff5c859bb6713fbeb3554d64787ca3dc8620827ec7dee651f9d816213d"
+    },
+    {
+      "id": "061",
+      "file": "061-ordered-tasks.md",
+      "category": "tasks",
+      "nodes": [
+        "OrderedList",
+        "TaskMarker"
+      ],
+      "absent": [],
+      "bytes": 24,
+      "sha256": "322b5ec8e1846bdbdcf93189f406557da7f9fed496869932d8121d7c4f4d62e0"
+    },
+    {
+      "id": "062",
+      "file": "062-blockquote.md",
+      "category": "quotes",
+      "nodes": [
+        "Blockquote"
+      ],
+      "absent": [],
+      "bytes": 23,
+      "sha256": "57a8280d49fd864bc7138087e5690b737a8bdfcd51e4d39f5ea44b8d23e52ce6"
+    },
+    {
+      "id": "063",
+      "file": "063-nested-blockquote.md",
+      "category": "quotes",
+      "nodes": [
+        "Blockquote",
+        "QuoteMark"
+      ],
+      "absent": [],
+      "bytes": 18,
+      "sha256": "bf1d56723730220e386231c4404dbb158d8069c9bfd5dd142867761759c5be88"
+    },
+    {
+      "id": "064",
+      "file": "064-lazy-blockquote.md",
+      "category": "quotes",
+      "nodes": [
+        "Blockquote"
+      ],
+      "absent": [],
+      "bytes": 27,
+      "sha256": "6cb44242f342c6d3d8f4ee9091c22aa92816394ffd519a352fd9f210aaedf9f9"
+    },
+    {
+      "id": "065",
+      "file": "065-list-with-quote.md",
+      "category": "quotes",
+      "nodes": [
+        "ListItem",
+        "Blockquote",
+        "StrongEmphasis"
+      ],
+      "absent": [],
+      "bytes": 38,
+      "sha256": "b12c79736e1074e27830ef10b5efb858335afc12cd228f23e9e5e54ad78d9d32"
+    },
+    {
+      "id": "066",
+      "file": "066-horizontal-rules.md",
+      "category": "structure",
+      "nodes": [
+        "HorizontalRule"
+      ],
+      "absent": [],
+      "bytes": 14,
+      "sha256": "0584cf708a361252ad1ca2337d85c43ff361f2c8bc134b4e625cf07f7f40cd85"
+    },
+    {
+      "id": "067",
+      "file": "067-table-basic.md",
+      "category": "tables",
+      "nodes": [
+        "Table",
+        "TableCell"
+      ],
+      "absent": [],
+      "bytes": 34,
+      "sha256": "a9a0c34e5addde02e77e0f9573317b97763440335f9ecc2511d50f7b8c32b0f2"
+    },
+    {
+      "id": "068",
+      "file": "068-table-short-no-outer.md",
+      "category": "tables",
+      "nodes": [
+        "Table"
+      ],
+      "absent": [],
+      "bytes": 18,
+      "sha256": "f96639222747c0ec17d314b8b72060035ca18560460d89578b2048ddb2c55e39"
+    },
+    {
+      "id": "069",
+      "file": "069-table-alignment.md",
+      "category": "tables",
+      "nodes": [
+        "Table"
+      ],
+      "absent": [],
+      "bytes": 52,
+      "sha256": "8dcc30ce5503dfea905b24c266d300c29e4664a74036a589033f93acda9607d3"
+    },
+    {
+      "id": "070",
+      "file": "070-table-escaped-pipe.md",
+      "category": "tables",
+      "nodes": [
+        "Table",
+        "InlineCode"
+      ],
+      "absent": [],
+      "bytes": 42,
+      "sha256": "6b7b2e13459bea1136b44f4d32ac7d49909cf829facb81f9f9a9d08fc1419265"
+    },
+    {
+      "id": "071",
+      "file": "071-table-ragged.md",
+      "category": "tables",
+      "nodes": [
+        "Table"
+      ],
+      "absent": [],
+      "bytes": 52,
+      "sha256": "449192d3ddaa7343d9c07e85d80d069e48689d6d3bf6f192b1096cbf2a743c8e"
+    },
+    {
+      "id": "072",
+      "file": "072-table-container.md",
+      "category": "tables",
+      "nodes": [
+        "Blockquote",
+        "Table"
+      ],
+      "absent": [],
+      "bytes": 36,
+      "sha256": "69f61e700e76e1dbf2771a2c5b671704bbf9339f4dc3b7b6ea2800bedf47103f"
+    },
+    {
+      "id": "073",
+      "file": "073-fence-backticks.md",
+      "category": "code",
+      "nodes": [
+        "FencedCode",
+        "CodeInfo",
+        "CodeText"
+      ],
+      "absent": [
+        "StrongEmphasis"
+      ],
+      "bytes": 39,
+      "sha256": "77ab3da4c71e2ef1110288f1a194e18b609c44424f12080b3309b1d377afa0be"
+    },
+    {
+      "id": "074",
+      "file": "074-fence-tildes.md",
+      "category": "code",
+      "nodes": [
+        "FencedCode"
+      ],
+      "absent": [],
+      "bytes": 29,
+      "sha256": "d2000eb0c783bb5f445f63e7cacab6a8ebfc2243e3ae7bf119133fb47bfc88b7"
+    },
+    {
+      "id": "075",
+      "file": "075-indented-code.md",
+      "category": "code",
+      "nodes": [
+        "CodeBlock"
+      ],
+      "absent": [
+        "StrongEmphasis"
+      ],
+      "bytes": 24,
+      "sha256": "01e8b9aaff4c66a8eb9b37e09b9eaa92b2c01118f374a7be7cd7b0f00598765a"
+    },
+    {
+      "id": "076",
+      "file": "076-unclosed-fence.md",
+      "category": "invalid",
+      "nodes": [
+        "FencedCode"
+      ],
+      "absent": [
+        "StrongEmphasis"
+      ],
+      "bytes": 35,
+      "sha256": "6edcb796ba9a1612a09ebc513b25907acd3480499a749eb7788cdd1642fb76cb"
+    },
+    {
+      "id": "077",
+      "file": "077-inline-math.md",
+      "category": "math",
+      "nodes": [
+        "InlineMath"
+      ],
+      "absent": [],
+      "bytes": 23,
+      "sha256": "f0bc9e4095caf42f688fe0191394bf61b6d8bb17923b6642875fe04dd14db8a9"
+    },
+    {
+      "id": "078",
+      "file": "078-block-math.md",
+      "category": "math",
+      "nodes": [
+        "BlockMath",
+        "MathLine"
+      ],
+      "absent": [],
+      "bytes": 18,
+      "sha256": "e92b522b7c22e0571fdafc1e651e34b1a51f18e1fff5c44e0fa511d0214e0825"
+    },
+    {
+      "id": "079",
+      "file": "079-math-container.md",
+      "category": "math",
+      "nodes": [
+        "Blockquote",
+        "BlockMath"
+      ],
+      "absent": [],
+      "bytes": 18,
+      "sha256": "e57360a705d3ddd8c1cabb6de98ea1f69e5694db79fad1228979b5db66644583"
+    },
+    {
+      "id": "080",
+      "file": "080-empty-math.md",
+      "category": "invalid",
+      "nodes": [
+        "Paragraph"
+      ],
+      "absent": [
+        "InlineMath",
+        "BlockMath"
+      ],
+      "bytes": 33,
+      "sha256": "c833f8c8f9214e539a54e27db8d7813d7c0a066c96707929805b5e67bd94ac41"
+    },
+    {
+      "id": "081",
+      "file": "081-mermaid-flow.md",
+      "category": "diagrams",
+      "nodes": [
+        "FencedCode",
+        "CodeInfo"
+      ],
+      "absent": [],
+      "bytes": 50,
+      "sha256": "4b22da58a1df2d1e3c8e81b58fe4bc1031180c612949d07d69e979262fc4c24f"
+    },
+    {
+      "id": "082",
+      "file": "082-mermaid-sequence.md",
+      "category": "diagrams",
+      "nodes": [
+        "FencedCode"
+      ],
+      "absent": [],
+      "bytes": 52,
+      "sha256": "a1d8533e21bc4e8b724ef471dfbe3acc34323de5e227ce3c25f9493657c23adc"
+    },
+    {
+      "id": "083",
+      "file": "083-mermaid-zenuml.md",
+      "category": "diagrams",
+      "nodes": [
+        "FencedCode"
+      ],
+      "absent": [],
+      "bytes": 46,
+      "sha256": "32be40ceea5fef223e318c26903a65fc19d7d38bc1f6c451f6f14152309a2496"
+    },
+    {
+      "id": "084",
+      "file": "084-footnote-basic.md",
+      "category": "footnotes",
+      "nodes": [
+        "FootnoteReference",
+        "FootnoteDefinition"
+      ],
+      "absent": [],
+      "bytes": 27,
+      "sha256": "744c883402c6c875ec0e38a1c8e746ae647be8a1695f28420197b2c5572d6d05"
+    },
+    {
+      "id": "085",
+      "file": "085-footnote-paragraphs.md",
+      "category": "footnotes",
+      "nodes": [
+        "FootnoteDefinition",
+        "StrongEmphasis"
+      ],
+      "absent": [],
+      "bytes": 48,
+      "sha256": "b5b93a1bbe894182ac31c40f63720e20d53f2d4984495705c974d8b54004a814"
+    },
+    {
+      "id": "086",
+      "file": "086-footnote-cycle.md",
+      "category": "footnotes",
+      "nodes": [
+        "FootnoteReference",
+        "FootnoteDefinition"
+      ],
+      "absent": [],
+      "bytes": 41,
+      "sha256": "60950f8d0e5f391de727d03a9e06e275f101563930e0b22b46c1045c5dfc169a"
+    },
+    {
+      "id": "087",
+      "file": "087-footnote-missing.md",
+      "category": "invalid",
+      "nodes": [
+        "FootnoteReference"
+      ],
+      "absent": [
+        "FootnoteDefinition"
+      ],
+      "bytes": 30,
+      "sha256": "c8e1ca504b24037b7fed829441584cbf6d0ac0b77fe2a35ae513a3dbaa30e147"
+    },
+    {
+      "id": "088",
+      "file": "088-toc-duplicate-headings.md",
+      "category": "structure",
+      "nodes": [
+        "TableOfContents",
+        "ATXHeading1",
+        "ATXHeading2"
+      ],
+      "absent": [],
+      "bytes": 36,
+      "sha256": "48eaf0635ffedac82d8b73298100aed2fdc443d9e4c2b691fab84c2cc87e4486"
+    },
+    {
+      "id": "089",
+      "file": "089-frontmatter.md",
+      "category": "metadata",
+      "nodes": [
+        "Frontmatter",
+        "FrontmatterBody",
+        "ATXHeading1"
+      ],
+      "absent": [],
+      "bytes": 86,
+      "sha256": "99dc09fc53553d9075a682dbfc26d3395908d14199407297d328de14cdffa78e"
+    },
+    {
+      "id": "090",
+      "file": "090-frontmatter-dots.md",
+      "category": "metadata",
+      "nodes": [
+        "Frontmatter"
+      ],
+      "absent": [],
+      "bytes": 26,
+      "sha256": "68df062ce5b200df4b77e53eb57921f7c8b0bc54fc8a18b001fa29a83e08e9cd"
+    },
+    {
+      "id": "091",
+      "file": "091-frontmatter-unclosed.md",
+      "category": "invalid",
+      "nodes": [
+        "HorizontalRule"
+      ],
+      "absent": [
+        "Frontmatter"
+      ],
+      "bytes": 31,
+      "sha256": "5d1e789d18b1ecc2d193b8dcf21c912e7be171e0a2211e295df96551aeda6440"
+    },
+    {
+      "id": "092",
+      "file": "092-callout-types.md",
+      "category": "callouts",
+      "nodes": [
+        "Blockquote"
+      ],
+      "absent": [],
+      "bytes": 134,
+      "sha256": "7352f8f6a945d92a9111a8863b9b0a9dda6dd85c3ce9f178cb881a9dac663c58"
+    },
+    {
+      "id": "093",
+      "file": "093-emoji-names.md",
+      "category": "extensions",
+      "nodes": [
+        "Emoji"
+      ],
+      "absent": [],
+      "bytes": 40,
+      "sha256": "30f062073f4c79853b48547a280124fd9f321f3300179b36c9f28ab3445743f5"
+    },
+    {
+      "id": "094",
+      "file": "094-unclosed-inline.md",
+      "category": "invalid",
+      "nodes": [
+        "Paragraph"
+      ],
+      "absent": [
+        "StrongEmphasis",
+        "Strikethrough",
+        "Highlight"
+      ],
+      "bytes": 47,
+      "sha256": "8abddae891b28fe6a37a04c20a4550897b10288ea7e09ae287159af27bd67c1e"
+    },
+    {
+      "id": "095",
+      "file": "095-whitespace-trailing.md",
+      "category": "whitespace",
+      "nodes": [
+        "Paragraph"
+      ],
+      "absent": [],
+      "bytes": 26,
+      "sha256": "cab280ef80fa7848fe178fe0047558ee361be55ee0ae322ac9ce0cf8d5db1218"
+    },
+    {
+      "id": "096",
+      "file": "096-crlf.md",
+      "category": "eol",
+      "nodes": [
+        "ATXHeading1",
+        "StrongEmphasis"
+      ],
+      "absent": [],
+      "bytes": 20,
+      "sha256": "f8bc5a08bdb142a08e62f18ce62b48c237a6f840420f73fa07130397a606c5d0"
+    },
+    {
+      "id": "097",
+      "file": "097-mixed-eols.md",
+      "category": "eol",
+      "nodes": [
+        "Paragraph"
+      ],
+      "absent": [],
+      "bytes": 29,
+      "sha256": "a6c4017f8e237f7a4f522541c57033026b483d2f65774f3aebf9da860b8538ba"
+    },
+    {
+      "id": "098",
+      "file": "098-utf8-bom.md",
+      "category": "eol",
+      "nodes": [
+        "Frontmatter"
+      ],
+      "absent": [],
+      "bytes": 28,
+      "sha256": "d8a9849652becd096e03116863afe0b16497f7fec598951ba08cfaa4f743fa72"
+    },
+    {
+      "id": "099",
+      "file": "099-bare-cr.md",
+      "category": "eol",
+      "nodes": [
+        "Paragraph"
+      ],
+      "absent": [],
+      "bytes": 7,
+      "sha256": "853d54fe848f1d21a1455002f4b1cc29c768328e0f7e9b9e1098ec82a29165f9"
+    },
+    {
+      "id": "100",
+      "file": "100-no-final-newline.md",
+      "category": "eol",
+      "nodes": [
+        "StrongEmphasis"
+      ],
+      "absent": [],
+      "bytes": 32,
+      "sha256": "f667a3002da769ea376101490b5fafff85ee1ecce5a39d836e315f2566d6d967"
+    }
+  ]
+}

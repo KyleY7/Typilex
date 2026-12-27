@@ -1,0 +1,6 @@
+# Keep upstream notices byte-for-byte, including their original whitespace.
+licenses/diagram-dependencies/** -text -whitespace
+licenses/*.txt -text -whitespace
+dictionaries/*.bdic binary
+# Grammar corpus keeps intentional CR, CRLF, BOM, spaces and missing final newline.
+tests/fixtures/corpus/** -text -whitespace

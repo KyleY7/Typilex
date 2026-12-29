@@ -1,5 +1,5 @@
 import { test, expect, editorSnapshot } from './m2-editor-fixture';
-import { writeFile, readFile, rename, unlink } from 'node:fs/promises';
+import { writeFile, readFile, rename, unlink, utimes } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setDialogs, shortcut, selectAllAndType, type RunningEditor } from './electron-helpers';
 test.use({ trace: 'off' });
@@ -14,6 +14,36 @@ async function open(editor: RunningEditor) {
   await expect(tab).toHaveText('外部 文档.md');
   return { path, tab, dialog: page.getByRole('dialog', { name: '检测到外部修改' }) };
 }
+
+test('consecutive saves tolerate timestamp-only changes but never overwrite an external edit', async ({
+  editor,
+}) => {
+  const { page } = editor;
+  const { path, tab, dialog } = await open(editor);
+  for (let i = 1; i <= 4; i++) {
+    const value = '连续保存 ' + i;
+    await selectAllAndType(page, value);
+    await utimes(path, 1700000000, 1700000000 + i);
+    await shortcut(page, 's');
+    await shortcut(page, 's');
+    await expect(tab).toHaveAttribute('data-dirty', 'false');
+    expect(await readFile(path, 'utf8')).toBe(value);
+    await expect(page.getByText(/磁盘文件已被外部修改/)).toHaveCount(0);
+    await expect(dialog).toHaveCount(0);
+  }
+  await selectAllAndType(page, '未保存的内容');
+  await writeFile(path, '外部内容');
+  await shortcut(page, 's');
+  await expect(dialog).toBeVisible();
+  expect(await readFile(path, 'utf8')).toBe('外部内容');
+  expect((await editorSnapshot(page)).source).toBe('未保存的内容');
+  await dialog.getByRole('button', { name: '保留本地修改' }).click();
+  await expect(dialog).toHaveCount(0);
+  await shortcut(page, 's');
+  await expect(tab).toHaveAttribute('data-dirty', 'false');
+  await expect(page.getByText(/磁盘文件已被外部修改/)).toHaveCount(0);
+  expect(await readFile(path, 'utf8')).toBe('未保存的内容');
+});
 
 test('clean reload follows atomic replacement, keeps source mode and saves to the new identity without echo conflicts', async ({
   editor,

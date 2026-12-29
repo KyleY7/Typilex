@@ -54,24 +54,12 @@ test('complete Typilex M2 demo renders in one view, edits and undoes, switches m
   let bottom = 0;
   for (let step = 0; step < 100; step++) {
     await afterVisibleFrame(page);
-    await expect
-      .poll(() =>
-        page.locator('.cm-content').evaluate((element) => {
-          const scroller = element
-            .closest('.cm-editor')!
-            .querySelector('.cm-scroller')!
-            .getBoundingClientRect();
-          return [
-            ...element.querySelectorAll<HTMLElement>(
-              '[data-math-status="pending"],[data-diagram-status="pending"]',
-            ),
-          ].some((node) => {
-            const rect = node.getBoundingClientRect();
-            return rect.top < scroller.bottom && rect.bottom > scroller.top;
-          });
-        }),
-      )
-      .toBe(false);
+    // A diagram expanding above the viewport can push a mounted neighbour past
+    // the next wheel step. Wait for the entire mounted set that we count below.
+    await expect(
+      page.locator('.cm-content :is([data-math-status="pending"],[data-diagram-status="pending"])'),
+    ).toHaveCount(0, { timeout: 15000 });
+    await afterVisibleFrame(page);
     const observed = await page.locator('.cm-content').evaluate((element) => ({
       errors: [
         ...element.querySelectorAll<HTMLElement>(

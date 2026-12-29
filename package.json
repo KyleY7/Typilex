@@ -1,7 +1,7 @@
 {
   "name": "typilex",
   "productName": "Typilex",
-  "version": "0.6.0",
+  "version": "1.0.0",
   "description": "An original, local-first Markdown desktop editor",
   "main": "out/main/index.js",
   "author": "Typilex contributors",

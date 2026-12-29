@@ -346,6 +346,7 @@ test('production runtime keeps sandbox, isolation, limited bridge, and strict sc
       'clearRecent',
       'confirmClose',
       'loadImage',
+      'cancelImagePreviews',
       'newDocument',
       'onCommand',
       'onDiskHint',
@@ -449,6 +450,8 @@ test('production runtime keeps sandbox, isolation, limited bridge, and strict sc
   });
   expect(csp.ran).toBe(false);
   expect(csp.directive).toMatch(/^script-src/);
+  const invalidPreview = await page.evaluate(() => window.desktop.cancelImagePreviews(''));
+  expect(invalidPreview.ok).toBe(false);
   const badScheme = await page.evaluate(() => window.desktop.openExternal('javascript:alert(1)'));
   expect(badScheme.ok).toBe(false);
   const forged = await page.evaluate(() =>
@@ -518,6 +521,7 @@ test('an untrusted sandboxed sender and unknown IPC channel are rejected', async
         window.attack.invoke('image:action',{}),
         window.attack.invoke('image:upload',{}),
         window.attack.invoke('image:cancel'),
+        window.attack.invoke('image:cancel-previews', 'untrusted'),
         window.attack.invoke('image:detect'),
         window.attack.invoke('files:openRecent', '../outside'),
         window.attack.invoke('files:clearRecent'),
@@ -529,7 +533,7 @@ test('an untrusted sandboxed sender and unknown IPC channel are rejected', async
       hostile.destroy();
     }
   }, hostilePreload);
-  expect(result).toHaveLength(33);
+  expect(result).toHaveLength(34);
   expect(result[0]?.resolved && result[0]?.value?.ok).toBe(false);
   expect(result[1]?.resolved).toBe(false);
   expect(result[1]?.error).toMatch(/No handler registered/i);

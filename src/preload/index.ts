@@ -3,7 +3,7 @@ import { contextBridge, ipcRenderer, webUtils, webFrame } from 'electron';
 import { channels, type AppCommand, type DesktopApi } from '../shared/contracts';
 import { diagramChannels } from '../shared/diagram-contracts';
 import { diagramServiceApi } from './diagram';
-import { imageChannel } from '../shared/image-contracts';
+import { cancelPreviewChannel, imageChannel } from '../shared/image-contracts';
 import { folderChannels } from '../shared/folders';
 
 import { pathChannels, type PathNotice } from '../shared/path-actions';
@@ -113,6 +113,7 @@ const api: DesktopApi = {
   },
   toggleWindow: (option) => ipcRenderer.invoke(channels.toggleWindow, option),
   loadImage: (request) => ipcRenderer.invoke(imageChannel, request),
+  cancelImagePreviews: (id) => ipcRenderer.invoke(cancelPreviewChannel, id),
   imageAction: (request) => ipcRenderer.invoke(channels.imageAction, request),
   renderDiagram: (source) => ipcRenderer.invoke(diagramChannels.render, source),
   bootstrap: () => ipcRenderer.invoke(channels.bootstrap),

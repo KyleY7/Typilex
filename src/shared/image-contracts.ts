@@ -1,4 +1,5 @@
 export const imageChannel = 'image:load';
+export const cancelPreviewChannel = 'image:cancel-previews';
 export interface UploadResult {
   urls: (string | null)[];
   errors: string[];
@@ -21,3 +22,9 @@ export interface ImageResource {
   mime: string;
   bytes: number;
 }
+
+/** Large preview images travel as binary. Export still receives an embedded data URL. */
+export type ImagePreview =
+  | ImageResource
+  | { data: ArrayBuffer; mime: string; bytes: number; version: string }
+  | { data: null };

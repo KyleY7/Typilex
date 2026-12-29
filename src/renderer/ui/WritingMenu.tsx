@@ -42,11 +42,33 @@ export function WritingMenu({
       <button
         type="button"
         aria-label={tr('视图设置')}
+        data-hint={modes.readOnly ? tr('视图设置') + ' · ' + tr('只读') : tr('视图设置')}
         className="writing-toggle"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >
-        {modes.readOnly ? tr('只读') : tr('视图')} ﹀
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.55"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          {modes.readOnly ? (
+            <>
+              <rect x="5" y="10" width="14" height="11" rx="2" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" />
+            </>
+          ) : (
+            <>
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+              <circle cx="12" cy="12" r="3" />
+            </>
+          )}
+        </svg>
       </button>
       {open && (
         <div role="group" aria-label={tr('编辑与窗口')} className="writing-options">

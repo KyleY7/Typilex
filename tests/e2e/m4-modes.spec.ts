@@ -92,6 +92,8 @@ test('writing and chrome preferences survive process restart without making docu
     running = await launchNativeEditor({ profile });
     for (const name of ['只读模式', '打字机模式', '专注模式', '工具栏', '状态栏'])
       await mode(running.page, name);
+    await running.page.locator('.sidebar-toggle').click();
+    await expect(running.page.locator('.sidebar')).toBeHidden();
     await running.close();
     running = await launchNativeEditor({ profile });
     const { page } = running;
@@ -100,6 +102,13 @@ test('writing and chrome preferences survive process restart without making docu
     await expect(page.locator('.workspace')).toHaveAttribute('data-focus', 'true');
     await expect(page.locator('.file-actions')).toBeHidden();
     await expect(page.locator('.statusbar')).toBeHidden();
+    await expect(page.locator('.sidebar-toggle')).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('.sidebar')).toBeHidden();
+    await page.locator('.sidebar-toggle').click();
+    await running.close();
+    running = await launchNativeEditor({ profile });
+    await expect(running.page.locator('.sidebar')).toBeVisible();
+    await expect(running.page.locator('.sidebar-toggle')).toHaveAttribute('aria-expanded', 'true');
   } finally {
     await running?.close();
     await removeRunDirectory(dir);

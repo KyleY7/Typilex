@@ -78,6 +78,15 @@ function sameStat(left: BigIntStats, right: BigIntStats): boolean {
   );
 }
 
+// The file watcher can lag a metadata-only update. Compare the exact bytes of
+// the last accepted disk snapshot, never the pending editor buffer.
+function sameFileBytes(
+  disk: DiskSnapshot | null,
+  baseline: Pick<DocumentRecord, 'bytes' | 'identity'>,
+): boolean {
+  return !!disk && disk.identity === baseline.identity && disk.bytes.equals(baseline.bytes);
+}
+
 function metadata(opened: OpenedDocument): DocumentMetadata {
   const { id, path: filePath, name, encoding, bom, defaultLineEnding, diskVersion } = opened;
   return { id, path: filePath, name, encoding, bom, defaultLineEnding, diskVersion };
@@ -576,7 +585,11 @@ export class FileService {
         );
       }
       const sameTarget = record.opened.path === canonicalPath;
-      if (sameTarget && priorDisk?.version !== record.opened.diskVersion) {
+      if (
+        sameTarget &&
+        priorDisk?.version !== record.opened.diskVersion &&
+        !sameFileBytes(priorDisk, record)
+      ) {
         throw new DocumentError(
           'DISK_CONFLICT',
           tr('磁盘文件已被外部修改或删除，请重新载入或另存为。'),
@@ -597,7 +610,16 @@ export class FileService {
             backedUp = true;
           }
           const current = await this.readOptionalSnapshot(canonicalPath);
-          if ((current?.version ?? null) !== expectedVersion) {
+          if (
+            (current?.version ?? null) !== expectedVersion &&
+            !(
+              sameTarget &&
+              priorDisk &&
+              current &&
+              current.stats.mode === priorDisk.stats.mode &&
+              sameFileBytes(current, priorDisk)
+            )
+          ) {
             throw new DocumentError(
               'DISK_CONFLICT',
               tr('保存期间磁盘文件发生变化，已保留外部版本。'),

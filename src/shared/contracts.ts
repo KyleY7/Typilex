@@ -203,6 +203,10 @@ export interface DesktopApi {
   onAppearance(listener: (settings: import('./appearance').AppearanceSettings) => void): () => void;
   themeFolder(open: boolean): Promise<Result<import('./appearance').ThemeList>>;
   onThemes(listener: (list: import('./appearance').ThemeList) => void): () => void;
+  cancelImagePreviews(id: string): Promise<Result<null>>;
+  loadImage(
+    request: import('./image-contracts').ImageRequest & { preview: true; known?: string },
+  ): Promise<Result<import('./image-contracts').ImagePreview>>;
   loadImage(
     request: import('./image-contracts').ImageRequest,
   ): Promise<Result<import('./image-contracts').ImageResource>>;

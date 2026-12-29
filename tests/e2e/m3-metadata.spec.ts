@@ -1,9 +1,10 @@
-import { test, expect, editorSnapshot } from './m2-editor-fixture';
+import { test, expect, editorSnapshot, openEditingTools } from './m2-editor-fixture';
 import { writeFile, readFile, access } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setDialogs, shortcut, selectAllAndType } from './electron-helpers';
 
 test.use({ trace: 'off' });
+test.beforeEach(openEditingTools);
 
 test('YAML fields drive the display title and image destination without granting file permissions or rewriting custom metadata', async ({
   editor,

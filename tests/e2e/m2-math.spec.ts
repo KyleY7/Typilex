@@ -1,10 +1,11 @@
-import { test, expect, editorSnapshot } from './m2-editor-fixture';
+import { test, expect, editorSnapshot, openEditingTools } from './m2-editor-fixture';
 import { selectAllAndType, shortcut, setDialogs } from './electron-helpers';
 import { protectClipboard } from './clipboard-guardian';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 test.use({ trace: 'off' });
+test.beforeEach(openEditingTools);
 test('default engine renders local inline, block, heading and table formulas without network resources', async ({
   editor,
 }) => {

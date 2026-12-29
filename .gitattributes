@@ -4,3 +4,5 @@ licenses/*.txt -text -whitespace
 dictionaries/*.bdic binary
 # Grammar corpus keeps intentional CR, CRLF, BOM, spaces and missing final newline.
 tests/fixtures/corpus/** -text -whitespace
+# The sample includes a Markdown hard break and must round-trip byte for byte.
+examples/demo.md -text whitespace=-blank-at-eol

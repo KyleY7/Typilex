@@ -84,6 +84,7 @@ async function harness() {
     searchFolder: vi.fn(),
     spellingMenu: async () => ({ ok: true as const, value: null }),
     toggleWindow: vi.fn(async (): Promise<Result<boolean>> => ({ ok: true, value: true })),
+    cancelImagePreviews: vi.fn(async () => ({ ok: true as const, value: null })),
     loadImage: vi.fn(async () => ({
       ok: false as const,
       error: { code: 'IMAGE_UNAVAILABLE', message: 'No image in this fixture' },

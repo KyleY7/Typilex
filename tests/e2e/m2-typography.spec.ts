@@ -1,10 +1,11 @@
-import { test, expect, editorSnapshot } from './m2-editor-fixture';
+import { test, expect, editorSnapshot, openEditingTools } from './m2-editor-fixture';
 import { afterVisibleFrame, selectAllAndType, shortcut, setDialogs } from './electron-helpers';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import type { EditorView } from '@codemirror/view';
 test.use({ trace: 'off' });
+test.beforeEach(openEditingTools);
 async function mode(page: Page, value: 'off' | 'input' | 'render') {
   const details = page.locator('.cm-input-options');
   if (!(await page.getByRole('group', { name: '输入辅助选项' }).isVisible()))

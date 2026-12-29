@@ -1,4 +1,4 @@
-import { test, expect, editorSnapshot } from './m2-editor-fixture';
+import { test, expect, editorSnapshot, openEditingTools } from './m2-editor-fixture';
 import { afterVisibleFrame, selectAllAndType, shortcut, setDialogs } from './electron-helpers';
 import { protectClipboard } from './clipboard-guardian';
 import { writeFile, readFile } from 'node:fs/promises';
@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import type { EditorView } from '@codemirror/view';
 test.use({ trace: 'off' });
+test.beforeEach(openEditingTools);
 const source = (page: Page) => editorSnapshot(page).then((snapshot) => snapshot.source);
 async function features(page: Page, values: Record<string, boolean>) {
   const pane = page.locator('.cm-syntax-options');
@@ -268,6 +269,8 @@ test('syntax changes anchor the currently visible source glyph in a 100k wrapped
   await page.locator('.cm-scroller').evaluate((scroller) => {
     scroller.scrollTop = scroller.scrollHeight * 0.5;
   });
+  const emoji = page.locator('.cm-content .cm-md-inline-emoji');
+  await expect(emoji.first()).toBeAttached();
   await afterVisibleFrame(page);
   const samples = [];
   for (const enabled of [false, true]) {
@@ -287,6 +290,9 @@ test('syntax changes anchor the currently visible source glyph in a 100k wrapped
       return { position, top: coordinates.top - top };
     });
     await features(page, { 高亮: enabled, 'Emoji 语法': enabled });
+    // A partial parse can still have the old line breaks and pass prematurely.
+    if (enabled) await expect(emoji.first()).toBeAttached();
+    else await expect(emoji).toHaveCount(0);
     let error = Infinity;
     await expect
       .poll(async () => {

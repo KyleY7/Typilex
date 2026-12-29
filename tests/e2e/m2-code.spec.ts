@@ -1,9 +1,10 @@
-import { test, expect, editorSnapshot } from './m2-editor-fixture';
+import { test, expect, editorSnapshot, openEditingTools } from './m2-editor-fixture';
 import { selectAllAndType, shortcut, setDialogs, type RunningEditor } from './electron-helpers';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 test.use({ trace: 'off' });
+test.beforeEach(openEditingTools);
 
 async function languageAssets(name: string, editor: Pick<RunningEditor, 'app'>): Promise<string[]> {
   const directory = resolve(process.env.MYEDITOR_BUILD_ROOT ?? 'out', 'renderer/assets'),

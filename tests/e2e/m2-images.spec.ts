@@ -21,7 +21,7 @@ async function server() {
     delayed: ServerResponse[] = [];
   const http = createServer((request, response) => {
     requests.push({ url: request.url!, headers: request.headers });
-    if (request.url === '/slow.svg') {
+    if (request.url?.startsWith('/slow.svg')) {
       delayed.push(response);
       return;
     }
@@ -78,6 +78,130 @@ async function server() {
     },
   };
 }
+
+test('local images render while four slow network images are still pending', async ({ editor }) => {
+  const remote = await server();
+  try {
+    const { page, app, directory } = editor;
+    const file = join(directory, 'mixed.md');
+    const links = Array.from({ length: 4 }, (_, i) => `![slow](${remote.url}/slow.svg?${i})`);
+    await writeFile(join(directory, 'fast.svg'), svg);
+    await writeFile(file, ['start', ...links, '![local](fast.svg)', 'end'].join('\n\n'));
+    await openFile(app, page, file);
+    await expect.poll(() => remote.requests.length).toBe(4);
+    await expect(page.locator('.cm-image img[alt="local"]')).toHaveJSProperty('naturalWidth', 120, {
+      timeout: 2000,
+    });
+    await expect(page.locator('[data-image-status="pending"]')).toHaveCount(4);
+    remote.release();
+    await expect(page.locator('.cm-image img')).toHaveCount(5);
+  } finally {
+    remote.release();
+    await remote.close();
+  }
+});
+
+test('switching away from slow network tabs frees preview slots for local files', async ({
+  editor,
+}) => {
+  const remote = await server();
+  try {
+    const { page, directory, app } = editor;
+    await writeFile(join(directory, 'local.svg'), svg);
+    const local = join(directory, 'local.md');
+    await writeFile(local, 'start\n\n![local](local.svg)\n\nend');
+    await openFile(app, page, local);
+    await expect(page.locator('.cm-image img')).toHaveCount(1);
+    for (let i = 0; i < 4; i++) {
+      const file = join(directory, 'slow-' + i + '.md');
+      const links = Array.from(
+        { length: 4 },
+        (_, j) => `![slow](${remote.url}/slow.svg?${i}-${j})`,
+      );
+      await writeFile(file, ['start', ...links, 'end'].join('\n\n'));
+      await openFile(app, page, file);
+      await expect.poll(() => remote.requests.length, { timeout: 2500 }).toBe(4 * (i + 1));
+    }
+    await page.getByRole('tab', { name: 'local.md' }).click();
+    await expect(page.locator('.cm-image img')).toHaveJSProperty('naturalWidth', 120);
+  } finally {
+    remote.release();
+    await remote.close();
+  }
+});
+
+test('returning to a tab reuses the same network image without a second download', async ({
+  editor,
+}) => {
+  const remote = await server();
+  try {
+    const { page } = editor;
+    await selectAllAndType(page, `![web](${remote.url}/image.svg)\n\nend`);
+    await expect(page.locator('.cm-image img')).toHaveJSProperty('naturalWidth', 120);
+    await shortcut(page, 'n');
+    await expect(page.getByRole('tab')).toHaveCount(2);
+    await page.getByRole('tab').first().click();
+    await expect(page.locator('.cm-image img')).toHaveJSProperty('naturalWidth', 120);
+    expect(remote.requests).toHaveLength(1);
+  } finally {
+    await remote.close();
+  }
+});
+
+test('large local preview uses binary, revalidates cached bytes and leaves export embedded', async ({
+  editor,
+}) => {
+  const { page, app, directory } = editor;
+  const file = join(directory, 'large.md'),
+    pic = join(directory, 'large.bmp');
+  async function bitmap(width: number) {
+    const bytes = Buffer.alloc(54 + width * 256 * 3);
+    bytes.write('BM');
+    bytes.writeUInt32LE(bytes.length, 2);
+    bytes.writeUInt32LE(54, 10);
+    bytes.writeUInt32LE(40, 14);
+    bytes.writeUInt32LE(width, 18);
+    bytes.writeUInt32LE(256, 22);
+    bytes.writeUInt16LE(1, 26);
+    bytes.writeUInt16LE(24, 28);
+    await writeFile(pic, bytes);
+    return bytes;
+  }
+  const original = await bitmap(512);
+  await writeFile(file, 'start\n\n![big](large.bmp)\n\nend');
+  await openFile(app, page, file);
+  const image = page.locator('.cm-image img');
+  await expect(image).toHaveJSProperty('naturalWidth', 512);
+  await expect(image).toHaveAttribute('src', /^blob:/);
+  const tab = page.getByRole('tab', { name: 'large.md' });
+  const id = (await tab.getAttribute('data-document-id'))!;
+  const result = await page.evaluate(async (id) => {
+    const request = { id, source: 'large.bmp' };
+    const first = await window.desktop.loadImage({ ...request, preview: true });
+    if (!first.ok || !('version' in first.value)) throw Error('Expected binary preview');
+    const next = await window.desktop.loadImage({
+      ...request,
+      preview: true,
+      known: first.value.version,
+    });
+    const embedded = await window.desktop.loadImage(request);
+    return {
+      reused: next.ok && next.value.data === null,
+      encoded: embedded.ok && embedded.value.data,
+    };
+  }, id);
+  expect(result.reused).toBe(true);
+  expect(result.encoded).toBe('data:image/bmp;base64,' + original.toString('base64'));
+  await shortcut(page, 'n');
+  await expect(image).toHaveCount(0);
+  await bitmap(384);
+  await tab.click();
+  await expect(image).toHaveJSProperty('naturalWidth', 384);
+  await bitmap(256);
+  await image.click({ button: 'right' });
+  await page.getByRole('menuitem', { name: '重新加载全部图片' }).click();
+  await expect(image).toHaveJSProperty('naturalWidth', 256);
+});
 
 test('data images display plain alt, reveal exact source by pointer and restore preview without editing', async ({
   editor,

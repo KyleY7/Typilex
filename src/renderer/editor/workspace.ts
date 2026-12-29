@@ -99,6 +99,7 @@ export interface FindSession {
   to: number;
   query: string;
 }
+import { releaseImagePreviews } from './images/preview-cache';
 import { imageDocument, setImageDocument } from './image-context';
 import { measureEditorPhase } from './editor-timing';
 import type { RecentFile } from '../../shared/recent-files';
@@ -146,6 +147,7 @@ export interface DocumentTab extends DocumentMetadata {
 export interface WorkspaceNotice {
   kind: 'error' | 'info';
   message: string;
+  conflictId?: string;
 }
 
 export interface DocumentTabSnapshot extends DocumentMetadata {
@@ -184,6 +186,7 @@ export interface WorkspaceSnapshot {
   aboutOpen: boolean;
   versionsOpen: boolean;
   sidebarPanel: SidebarPanel;
+  sidebarVisible: boolean;
   folderRoot: FolderRoot | null;
   quickOpen: boolean;
   recentFiles: readonly RecentFile[];
@@ -271,6 +274,13 @@ export class WorkspaceController {
   };
   readonly outline = new OutlineModel((view) => view.state.field(previewState).composing);
   private sidebarPanel: SidebarPanel = 'documents';
+  private sidebarVisible = (() => {
+    try {
+      return localStorage.getItem('typilex.sidebarVisible') !== 'false';
+    } catch {
+      return true;
+    }
+  })();
   private tabs: DocumentTab[] = [];
   private closedTabs = new Map<string, ClosedTab>();
   private reopenQueue: Promise<void> = Promise.resolve();
@@ -385,7 +395,10 @@ export class WorkspaceController {
     this.editorSettings = next;
     setLocale(next.locale);
     this.bootstrapData = { ...this.bootstrapData, editor: next };
-    if (previous.sidebar !== next.sidebar) this.sidebarPanel = next.sidebar;
+    if (previous.sidebar !== next.sidebar) {
+      this.sidebarPanel = next.sidebar;
+      this.rememberSidebar(true);
+    }
     for (const tab of this.tabs) {
       const effects = preferenceChanges(tab.state, previous, next);
       if (previous.locale !== next.locale)
@@ -614,6 +627,7 @@ export class WorkspaceController {
     const line = active?.state.doc.lineAt(position);
     return {
       sidebarPanel: this.sidebarPanel,
+      sidebarVisible: this.sidebarVisible,
       uploadProgress: this.uploadProgress,
       modes: this.modes,
       zoom: this.zoom,
@@ -701,6 +715,7 @@ export class WorkspaceController {
     if (result.folder) {
       this.folderRoot = result.folder;
       this.sidebarPanel = 'files';
+      this.rememberSidebar(true);
       this.publish();
     }
     for (const document of result.documents) this.addDocument(document);
@@ -1213,8 +1228,34 @@ export class WorkspaceController {
     if (previous && this.autosave.onSwitch) this.scheduleAutosave(previous);
   };
 
+  private rememberSidebar(visible: boolean): void {
+    this.sidebarVisible = visible;
+    try {
+      localStorage.setItem('typilex.sidebarVisible', String(visible));
+    } catch {
+      // The current window still works when profile storage is unavailable.
+    }
+  }
+
+  private resizeSidebar(visible: boolean): void {
+    if (visible === this.sidebarVisible) return;
+    // Keep the same source position at the top when changing the wrap width.
+    if (this.view) {
+      const effects = capturePreviewModeAnchor(this.view);
+      if (effects.length) this.view.dispatch({ effects });
+    }
+    this.rememberSidebar(visible);
+  }
+
+  toggleSidebar = (): void => {
+    if (this.disposed || this.closing || (this.active && this.composingTab(this.active))) return;
+    this.resizeSidebar(!this.sidebarVisible);
+    this.publish();
+  };
+
   setSidebar = (panel: SidebarPanel): void => {
-    if (this.disposed || this.sidebarPanel === panel) return;
+    if (this.disposed || (this.sidebarPanel === panel && this.sidebarVisible)) return;
+    this.resizeSidebar(true);
     this.sidebarPanel = panel;
     this.publish();
   };
@@ -1536,6 +1577,7 @@ export class WorkspaceController {
       if (root && !this.disposed) {
         this.folderRoot = root;
         if (this.sidebarPanel !== 'search') this.sidebarPanel = 'files';
+        this.rememberSidebar(true);
         this.publish();
       }
     })();
@@ -2029,6 +2071,7 @@ export class WorkspaceController {
       tab.diskVersion = disk.diskVersion;
       tab.missing = false;
       tab.external = undefined;
+      if (this.notice?.conflictId === tab.id) this.notice = null;
       if (!status.sameContents) {
         const state = tab.state,
           selection = state.selection;
@@ -2290,7 +2333,10 @@ export class WorkspaceController {
           ...(automatic ? { automatic: true } : {}),
         });
         if (!result.ok && result.error.code === 'DISK_CONFLICT' && !copyOnly && !saveAs) {
+          this.notice = { kind: 'error', message: result.error.message, conflictId: tab.id };
+          this.publish();
           this.diskHint(tab.id);
+          return false;
         }
         const saved = this.take(result);
         if (!saved || saved.cancelled) return false;
@@ -2328,6 +2374,7 @@ export class WorkspaceController {
         tab.missing = false;
         tab.requiresExplicitSave = false;
         tab.savedRevision = revision;
+        if (this.notice?.conflictId === tab.id) this.notice = null;
         if (saved.warnings?.length) this.report(saved.warnings.join('；'), 'info');
         if (previousPath !== tab.path) {
           const effect = setImageDocument.of({ id: tab.id, path: tab.path });
@@ -2371,6 +2418,8 @@ export class WorkspaceController {
     if (this.activeId === id) this.rememberScroll();
     if (remember) this.rememberClosed(tab, index);
     this.tabs.splice(index, 1);
+    if (this.notice?.conflictId === id) this.notice = null;
+    releaseImagePreviews(id);
     clearTimeout(this.frontmatterTimers.get(tab));
     this.frontmatterTimers.delete(tab);
     clearTimeout(this.diskTimers.get(id));
@@ -2797,10 +2846,6 @@ export class WorkspaceController {
             !this.view?.compositionStarted &&
             !this.active?.state.field(previewState).composing
           ) {
-            if (command === 'view.search' && this.sidebarPanel === 'search')
-              this.editorParent?.ownerDocument
-                .querySelector<HTMLInputElement>('.search-query')
-                ?.focus();
             this.setSidebar(
               {
                 'view.files': 'files',
@@ -2809,6 +2854,13 @@ export class WorkspaceController {
                 'view.outline': 'outline',
               }[command] as SidebarPanel,
             );
+            if (command === 'view.search')
+              requestAnimationFrame(() => {
+                if (!this.disposed && this.sidebarVisible && this.sidebarPanel === 'search')
+                  this.editorParent?.ownerDocument
+                    .querySelector<HTMLInputElement>('.search-query')
+                    ?.focus();
+              });
           }
           break;
         default:
@@ -2951,6 +3003,7 @@ export class WorkspaceController {
     for (const timer of this.diskTimers.values()) clearTimeout(timer);
     this.diskTimers.clear();
     this.outline.dispose();
+    for (const tab of this.tabs) releaseImagePreviews(tab.id);
     this.closedTabs.clear();
     if (this.metadataTimer !== undefined) clearTimeout(this.metadataTimer);
     this.metadataTimer = undefined;

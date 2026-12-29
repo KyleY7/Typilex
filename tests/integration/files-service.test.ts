@@ -527,7 +527,7 @@ describe('FileService on actual temporary files', () => {
     expect(statsRead).toBe(4);
   });
 
-  it('rejects a save when only nanosecond version metadata changed since opening', async () => {
+  it('allows repeated saves when only timestamps drift, including during flush', async () => {
     await fs.writeFile(filePath, 'stable original');
     let offset = 0n;
     const service = new FileService({
@@ -535,11 +535,26 @@ describe('FileService on actual temporary files', () => {
       stat: async (target) => {
         const stats = await nativeFileSystem.stat(target);
         stats.ctimeNs += offset;
+        if (offset && ++reads % 2 === 0) offset++;
         return stats;
       },
     });
+    let reads = 0;
     const document = await service.openFile(filePath, owner);
     offset = 1n;
+    for (let revision = 1; revision <= 3; revision++) {
+      await service.saveDocument(request(document, { revision, text: 'new text' }), owner);
+    }
+    expect(await fs.readFile(filePath, 'utf8')).toBe('new text');
+  });
+
+  it('does not replace a different file that happens to have identical bytes', async () => {
+    await fs.writeFile(filePath, 'stable original');
+    const service = new FileService();
+    const document = await service.openFile(filePath, owner);
+    const replacement = path.join(directory, 'other.md');
+    await fs.writeFile(replacement, 'stable original');
+    await fs.rename(replacement, filePath);
     await expect(
       service.saveDocument(request(document, { text: 'new text' }), owner),
     ).rejects.toMatchObject({ code: 'DISK_CONFLICT' });

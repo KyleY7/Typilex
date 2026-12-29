@@ -1,4 +1,7 @@
 {
+  "工具": ["Tools", "工具"],
+  "编辑工具": ["Editing tools", "編輯工具"],
+  "公式、代码、输入辅助与语法": ["Math, code, typing and syntax", "公式、程式碼、輸入輔助與語法"],
   "界面语言": ["Language", "介面語言"],
   "图表 SVG 无效": ["Invalid diagram SVG", "圖表 SVG 無效"],
   "图表服务返回了无效数据": ["Invalid diagram service response", "圖表服務返回了無效資料"],
@@ -1103,6 +1106,8 @@
   ],
   "应用挂载点不存在": ["Application mount missing", "應用掛載點不存在"],
   "文档侧栏": ["Document sidebar", "文件側欄"],
+  "收起侧栏": ["Hide sidebar", "收合側欄"],
+  "展开侧栏": ["Show sidebar", "展開側欄"],
   "侧栏面板": ["Sidebar panels", "側欄面板"],
   "工作文档": ["Workspace", "工作文件"],
   "已打开文档": ["Open documents", "已開啟文件"],

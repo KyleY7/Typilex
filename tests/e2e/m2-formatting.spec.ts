@@ -1,10 +1,11 @@
-import { test, expect, editorSnapshot } from './m2-editor-fixture';
+import { test, expect, editorSnapshot, openEditingTools } from './m2-editor-fixture';
 import { selectAllAndType, shortcut, afterVisibleFrame, setDialogs } from './electron-helpers';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import type { EditorView } from '@codemirror/view';
 test.use({ trace: 'off' });
+test.beforeEach(openEditingTools);
 const source = (page: Page) => editorSnapshot(page).then((snapshot) => snapshot.source);
 async function options(page: Page, values: Record<string, boolean>) {
   const pane = page.locator('.cm-syntax-options');

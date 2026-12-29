@@ -1182,7 +1182,12 @@ export class PreviewView {
             update.state.facet(smartPunctuationMode))) ||
         previous.paragraphIndentDecorations !== current.paragraphIndentDecorations ||
         explicitAnchor ||
-        (!!this.layoutTarget && update.geometryChanged) ||
+        // Deferred inline previews can rewrap a glyph without changing the
+        // paragraph height. Recheck the active control anchor in that case.
+        (!!this.layoutTarget &&
+          (update.geometryChanged ||
+            update.viewportChanged ||
+            previous.decorations !== current.decorations)) ||
         update.startState.facet(formattingOptions) !== update.state.facet(formattingOptions) ||
         update.transactions.some((transaction) =>
           transaction.effects.some(

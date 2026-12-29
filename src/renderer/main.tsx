@@ -5,6 +5,7 @@ import { App } from './ui/App';
 import { initializeAppearance } from './ui/appearance';
 import './styles.css';
 import './ui/themes.css';
+import './ui/gallery.css';
 import 'katex/dist/katex.min.css';
 
 const root = document.getElementById('root');

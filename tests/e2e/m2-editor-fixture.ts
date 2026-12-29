@@ -3,6 +3,10 @@ import { launchNativeEditor } from './native-electron';
 import { finishDesktopTrace, type RunningEditor } from './electron-helpers';
 
 export { expect };
+export async function openEditingTools({ editor: { page } }: { editor: RunningEditor }) {
+  await page.getByRole('button', { name: '编辑工具', exact: true }).click();
+  await page.locator('.cm-content').focus();
+}
 // Native menu dispatch and HTML drag both require the OS window to own focus.
 export async function focusDocumentWindow(editor: RunningEditor) {
   await editor.page.bringToFront();

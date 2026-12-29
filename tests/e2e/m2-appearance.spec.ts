@@ -46,7 +46,7 @@ test('manual and system appearance preserve the editor, selection, undo and exac
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
     await expect(page.locator('.cm-panels')).toHaveCSS(
       'background-color',
-      theme === 'dark' ? 'rgb(32, 32, 32)' : 'rgb(244, 244, 242)',
+      theme === 'dark' ? 'rgb(32, 32, 32)' : 'rgb(244, 241, 235)',
     );
     await expect(page.getByRole('button', { name: label, exact: true })).toHaveAttribute(
       'aria-pressed',
@@ -66,7 +66,7 @@ test('manual and system appearance preserve the editor, selection, undo and exac
       await app.evaluate(({ BrowserWindow }) =>
         BrowserWindow.getAllWindows()[0]!.getBackgroundColor().toLowerCase(),
       ),
-    ).toBe(theme === 'dark' ? '#121212' : '#ffffff');
+    ).toBe(theme === 'dark' ? '#141413' : '#fbf9f4');
     await page.screenshot({ path: info.outputPath(`appearance-${theme}.png`) });
   }
   await app.evaluate(({ nativeTheme }) => {
@@ -212,7 +212,7 @@ test('night appearance keeps code, math, tables, callouts and local diagrams rea
     'background-color',
     'rgb(32, 32, 32)',
   );
-  await expect(page.locator('.cm-md-callout')).toHaveCSS('color', 'rgb(238, 238, 236)');
+  await expect(page.locator('.cm-md-callout')).toHaveCSS('color', 'rgb(251, 249, 244)');
   await expect(
     page
       .locator('.cm-code-line')

@@ -57,7 +57,11 @@ test('detach transfers one owner, exact source, selection, undo and watcher thro
   expect(await editorSnapshot(target)).toEqual(before);
   await expect(activeTab(target)).toHaveAttribute('data-document-id', id);
   await expect(activeTab(target)).toHaveAttribute('data-dirty', 'true');
-  await expect(target.getByTestId('document-status')).toContainText('Markdown 源码');
+  await expect(target.getByRole('button', { name: '源码模式', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(target.locator('.workspace')).toHaveAttribute('data-mode', 'source');
   await target.screenshot({ path: info.outputPath('detached.png') });
   const attacks = await page.evaluate(
     async (id) => [

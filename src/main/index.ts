@@ -44,7 +44,7 @@ import {
 import { paragraphActions } from '../shared/markdown/generation-options';
 import { formatActions } from '../shared/markdown/format-actions';
 import { ImageLoader } from './images';
-import { imageChannel } from '../shared/image-contracts';
+import { cancelPreviewChannel, imageChannel } from '../shared/image-contracts';
 import { imageNetwork } from './image-network';
 import { FileService } from './files/file-service';
 import { exportOutput, selectPandoc } from './export-output';
@@ -595,19 +595,26 @@ function registerIpc(helperPath: string): void {
       typeof paper === 'string' && /^#[a-f0-9]{6}$/i.test(paper)
         ? paper
         : theme === 'dark'
-          ? '#121212'
-          : '#ffffff';
+          ? '#141413'
+          : '#fbf9f4';
     registration.window.setBackgroundColor(color);
     if (process.platform !== 'darwin' && !registration.classic)
       registration.window.setTitleBarOverlay({
         color,
-        symbolColor: theme === 'dark' ? '#f2f2f2' : '#191919',
+        symbolColor: theme === 'dark' ? '#fbf9f4' : '#141413',
       });
     return null;
   });
   handle(imageChannel, (registration, argument) =>
     images.load(argument, registration.window.webContents.id),
   );
+  handle(cancelPreviewChannel, (registration, argument) => {
+    images.cancelPreviews(
+      registration.window.webContents.id,
+      requiredString(argument, tr('文档标识'), 128),
+    );
+    return null;
+  });
   handle(diagramChannels.render, (registration, source) =>
     diagrams.render(source, registration.window.webContents.id),
   );
@@ -1022,19 +1029,23 @@ async function createWindow(bind?: (target: WindowTarget) => void): Promise<void
     minWidth: 760,
     minHeight: 480,
     show: false,
-    backgroundColor: nativeTheme.shouldUseDarkColors ? '#121212' : '#ffffff',
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#141413' : '#fbf9f4',
     titleBarStyle: editorSettings.classic ? 'default' : 'hidden',
     ...(!editorSettings.classic && process.platform !== 'darwin'
       ? {
           titleBarOverlay: {
-            color: nativeTheme.shouldUseDarkColors ? '#121212' : '#ffffff',
-            symbolColor: nativeTheme.shouldUseDarkColors ? '#f2f2f2' : '#191919',
-            height: 60,
+            color: nativeTheme.shouldUseDarkColors ? '#141413' : '#fbf9f4',
+            symbolColor: nativeTheme.shouldUseDarkColors ? '#fbf9f4' : '#141413',
+            height: 48,
           },
         }
       : {}),
     autoHideMenuBar: !editorSettings.classic,
     title: 'Typilex',
+    icon: path.join(
+      app.isPackaged ? app.getAppPath() : path.resolve(__dirname, '../..'),
+      'build/icon.png',
+    ),
     webPreferences: {
       preload: path.join(__dirname, '../preload/index.js'),
       contextIsolation: true,

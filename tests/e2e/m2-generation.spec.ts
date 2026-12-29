@@ -1,4 +1,4 @@
-import { test, expect, editorSnapshot } from './m2-editor-fixture';
+import { test, expect, editorSnapshot, openEditingTools } from './m2-editor-fixture';
 import {
   shortcut,
   selectAllAndType,
@@ -10,6 +10,7 @@ import type { Page } from '@playwright/test';
 import { join } from 'node:path';
 import { readFile, writeFile } from 'node:fs/promises';
 test.use({ trace: 'off' });
+test.beforeEach(openEditingTools);
 const source = (page: Page) => editorSnapshot(page).then((snapshot) => snapshot.source);
 async function options(page: Page, values: Record<string, string>) {
   const pane = page.locator('.cm-syntax-options');

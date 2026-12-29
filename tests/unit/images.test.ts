@@ -209,6 +209,31 @@ describe('image-only file and network boundary', () => {
       moving.load({ id: 'doc', source: 'https://example.invalid/x' }, 7),
     ).rejects.toThrow(/位置/);
   });
+  it('tab switches cancel only pending network previews in the departing document and window', async () => {
+    const signals: AbortSignal[] = [];
+    const loader = new ImageLoader(
+      () => ({ path: null }),
+      async (_, options) => {
+        signals.push(options.signal!);
+        return new Response(svg);
+      },
+    );
+    const request = { id: 'a', source: 'https://example.invalid/a.svg' };
+    const jobs = [
+      loader.load({ ...request, preview: true }, 7),
+      loader.load(request, 7),
+      loader.load({ ...request, preview: true, id: 'b' }, 7),
+      loader.load({ ...request, preview: true }, 8),
+    ];
+    loader.cancelPreviews(7, 'a');
+    expect(signals.map((s) => s.aborted)).toEqual([true, false, false, false]);
+    expect((await Promise.allSettled(jobs)).map((r) => r.status)).toEqual([
+      'rejected',
+      'fulfilled',
+      'fulfilled',
+      'fulfilled',
+    ]);
+  });
   it('cancels released documents and prevents owner work from growing without a bound', async () => {
     const fetch = vi.fn(
       (_url: string, options: RequestInit) =>

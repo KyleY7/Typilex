@@ -6,3 +6,4 @@ playwright-report
 package-lock.json
 tests/fixtures
 licenses/diagram-dependencies
+examples/demo.md

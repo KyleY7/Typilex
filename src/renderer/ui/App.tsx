@@ -1,3 +1,4 @@
+import holly from '../../shared/holly.json';
 import { tr } from '../../shared/i18n';
 import { useEffect, useRef, useSyncExternalStore, useState, useCallback } from 'react';
 import { ImageMenu, type ImageMenuState } from './ImageMenu';
@@ -20,13 +21,15 @@ import { OutlinePanel } from './OutlinePanel';
 import { StatusDetails } from './StatusDetails';
 import { WritingMenu } from './WritingMenu';
 import { FindPanel } from './FindPanel';
-import { formatActions } from '../../shared/markdown/format-actions';
+import { formatActions, type FormatCommand } from '../../shared/markdown/format-actions';
 import { SearchPanel } from './SearchPanel';
 
 function Icon({
   name,
 }: {
   name:
+    | FormatCommand
+    | 'sidebar'
     | 'detach'
     | 'new'
     | 'open'
@@ -40,6 +43,26 @@ function Icon({
     | 'system';
 }): ReactNode {
   const paths = {
+    sidebar: (
+      <>
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="M9 4v16" />
+      </>
+    ),
+    'format.bold': <path strokeWidth="2.5" d="M7 12h7a4 4 0 0 0 0-8H7v16h8a4 4 0 0 0 0-8h-1" />,
+    'format.italic': <path strokeWidth="1.9" d="M10 4h9M5 20h9M15 4 9 20" />,
+    'format.underline': <path strokeWidth="1.8" d="M6 4v7a6 6 0 0 0 12 0V4M4 21h16" />,
+    'format.link': (
+      <path d="m10 13 4-4m-4.5.5 4-4a4.3 4.3 0 0 1 6 6l-3 3M14.5 14.5l-4 4a4.3 4.3 0 0 1-6-6l3-3" />
+    ),
+    'format.fence': <path d="m8 7-5 5 5 5m8-10 5 5-5 5" />,
+    'format.math': <path d="M19 7V4H5l8 8-8 8h14v-3" />,
+    'format.table': (
+      <>
+        <rect x="3" y="4" width="18" height="16" rx="1" />
+        <path d="M3 9h18M3 14.5h18M9 9v11" />
+      </>
+    ),
     detach: (
       <path d="M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5M14 4h6v6m0-6L10 14" />
     ),
@@ -86,10 +109,22 @@ function Icon({
       </>
     ),
     leaf: (
-      <>
-        <path d="M20 4C8 2 3 7 5 15c7 5 16 1 15-11Z" />
-        <path d="M4 21 15 10" />
-      </>
+      <svg
+        viewBox="210 205 850 850"
+        width="24"
+        height="24"
+        stroke="none"
+        fill="currentColor"
+        fillRule="evenodd"
+      >
+        <path
+          d={
+            holly.leaf +
+            ' M562 554a30 37 0 1 0 60 0a30 37 0 1 0 -60 0 M738 554a30 37 0 1 0 60 0a30 37 0 1 0 -60 0 M638 589 C658 619 702 619 722 589 Q733 565 700 572 Q680 596 660 572 Q627 565 638 589'
+          }
+        />
+        <path d={holly.smallNib} />
+      </svg>
     ),
     code: (
       <>
@@ -115,6 +150,7 @@ function Icon({
 }
 
 export function App({ controller }: { controller: WorkspaceController }): ReactNode {
+  const [toolsOpen, setToolsOpen] = useState(false);
   const [imageMenu, setImageMenu] = useState<ImageMenuState>();
   const closeImage = useCallback(() => setImageMenu(undefined), []);
   const appearance = useSyncExternalStore(subscribeAppearance, getAppearance);
@@ -136,6 +172,7 @@ export function App({ controller }: { controller: WorkspaceController }): ReactN
   const active = snapshot.tabs.find((tab) => tab.id === snapshot.activeId);
   const dirty = active?.dirty ?? false;
   const sidebar = snapshot.sidebarPanel;
+  const sidebarAction = tr(snapshot.sidebarVisible ? '收起侧栏' : '展开侧栏');
   const draggingTab = useRef<string | null>(null);
   const dropMarker = useRef<HTMLElement | null>(null);
   function clearMarker() {
@@ -185,6 +222,8 @@ export function App({ controller }: { controller: WorkspaceController }): ReactN
       data-focus={snapshot.modes.focus}
       data-typewriter={snapshot.modes.typewriter}
       data-toolbar={snapshot.modes.toolbar}
+      data-sidebar={snapshot.sidebarVisible}
+      data-tools={toolsOpen}
       style={
         {
           '--writing-size':
@@ -208,14 +247,18 @@ export function App({ controller }: { controller: WorkspaceController }): ReactN
       }}
       data-platform={snapshot.bootstrap?.platform}
     >
-      <aside className="sidebar" aria-label={tr('文档侧栏')}>
+      <aside
+        id="document-sidebar"
+        className="sidebar"
+        hidden={!snapshot.sidebarVisible}
+        aria-label={tr('文档侧栏')}
+      >
         <div className="brand">
           <span className="brand-symbol">
             <Icon name="leaf" />
           </span>
           <div>
             <strong>Typilex</strong>
-            <span>MARKDOWN EDITOR</span>
           </div>
         </div>
         <div className="sidebar-panels" role="group" aria-label={tr('侧栏面板')}>
@@ -342,17 +385,28 @@ export function App({ controller }: { controller: WorkspaceController }): ReactN
               </button>
             ))}
           </div>
-          <p>{tr('专注此刻，写下所想。')}</p>
         </div>
       </aside>
 
       <main className="main-workspace">
         <header className="workspace-toolbar">
+          <button
+            type="button"
+            className="sidebar-toggle"
+            data-hint={sidebarAction}
+            aria-label={sidebarAction}
+            aria-expanded={snapshot.sidebarVisible}
+            aria-controls="document-sidebar"
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={controller.toggleSidebar}
+          >
+            <Icon name="sidebar" />
+          </button>
           <div className="file-actions" aria-label={tr('文件操作')}>
             <button
               type="button"
-              className="toolbar-button"
-              title={hint(tr('新建文档'), 'file.new', 'Ctrl+N')}
+              className="toolbar-button new-document"
+              data-hint={hint(tr('新建文档'), 'file.new', 'CmdOrCtrl+N')}
               aria-label={tr('新建')}
               disabled={!snapshot.ready || snapshot.closing}
               onClick={() => {
@@ -360,12 +414,11 @@ export function App({ controller }: { controller: WorkspaceController }): ReactN
               }}
             >
               <Icon name="new" />
-              <span>{tr('新建')}</span>
             </button>
             <button
               type="button"
               className="toolbar-button"
-              title={hint(tr('打开文档'), 'file.open', 'Ctrl+O')}
+              data-hint={hint(tr('打开文档'), 'file.open', 'CmdOrCtrl+O')}
               aria-label={tr('打开')}
               disabled={!snapshot.ready || snapshot.closing}
               onClick={() => {
@@ -373,13 +426,11 @@ export function App({ controller }: { controller: WorkspaceController }): ReactN
               }}
             >
               <Icon name="open" />
-              <span>{tr('打开')}</span>
             </button>
-            <span className="toolbar-divider" />
             <button
               type="button"
               className="toolbar-button"
-              title={hint(tr('保存文档'), 'file.save', 'Ctrl+S')}
+              data-hint={hint(tr('保存文档'), 'file.save', 'CmdOrCtrl+S')}
               aria-label={tr('保存')}
               disabled={!active || active.saving || snapshot.closing}
               onClick={() => {
@@ -387,12 +438,11 @@ export function App({ controller }: { controller: WorkspaceController }): ReactN
               }}
             >
               <Icon name="save" />
-              <span>{tr('保存')}</span>
             </button>
             <button
               type="button"
               className="toolbar-button"
-              title={hint(tr('另存为'), 'file.saveAs', 'Ctrl+Shift+S')}
+              data-hint={hint(tr('另存为'), 'file.saveAs', 'CmdOrCtrl+Shift+S')}
               aria-label={tr('另存为')}
               disabled={!active || active.saving || snapshot.closing}
               onClick={() => {
@@ -400,25 +450,49 @@ export function App({ controller }: { controller: WorkspaceController }): ReactN
               }}
             >
               <Icon name="saveAs" />
-              <span>{tr('另存为')}</span>
             </button>
           </div>
           <div className="format-actions" role="group" aria-label={tr('常用格式')}>
-            {formatActions.map(([id, label, , , symbol]) => (
+            {formatActions.map(([id, label, , accelerator]) => (
               <button
                 type="button"
                 key={id}
                 aria-label={tr('插入') + tr(label)}
-                title={tr(label)}
+                data-hint={hint(tr(label), id, accelerator)}
                 disabled={snapshot.modes.readOnly || !active || snapshot.closing}
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => void controller.run(id)}
               >
-                {tr(symbol)}
+                <Icon name={id} />
               </button>
             ))}
           </div>
           <div className="writing-controls">
+            {snapshot.modes.toolbar && active && (
+              <button
+                type="button"
+                className="writing-toggle tools-toggle"
+                aria-expanded={toolsOpen}
+                aria-label={tr('编辑工具')}
+                data-hint={tr('编辑工具')}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => setToolsOpen(!toolsOpen)}
+              >
+                <svg
+                  viewBox="0 0 20 20"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.35"
+                  aria-hidden="true"
+                >
+                  <path d="M2 6h4m4 0h8M2 14h8m4 0h4" />
+                  <circle cx="8" cy="6" r="2" />
+                  <circle cx="12" cy="14" r="2" />
+                </svg>
+              </button>
+            )}
             <WritingMenu
               controller={controller}
               modes={snapshot.modes}
@@ -431,13 +505,12 @@ export function App({ controller }: { controller: WorkspaceController }): ReactN
               aria-label={tr('源码模式')}
               aria-pressed={snapshot.sourceMode}
               disabled={!active || snapshot.closing}
-              title={hint(tr('切换源码模式'), 'view.source', 'Ctrl+/')}
+              data-hint={hint(tr('切换源码模式'), 'view.source', 'CmdOrCtrl+/')}
               onClick={() => {
                 void controller.run('view.source');
               }}
             >
               <Icon name="code" />
-              {snapshot.sourceMode ? tr('源码模式') : tr('实时预览')}
             </button>
           </div>
         </header>
@@ -819,9 +892,6 @@ export function App({ controller }: { controller: WorkspaceController }): ReactN
                 ))}
               </select>
             </label>
-            <span className="mode-label">
-              {snapshot.sourceMode ? tr('Markdown 源码') : tr('Markdown 实时预览')}
-            </span>
           </div>
         </footer>
       </main>

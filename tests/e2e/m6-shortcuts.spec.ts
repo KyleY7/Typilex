@@ -33,7 +33,15 @@ test('shortcut conflict, replacement, disabling, restart and defaults', async ()
         await apply();
         await expect(dialog).toHaveCount(0);
       }
-      await expect(page.getByTitle('新建文档 (F6)', { exact: true }).first()).toBeVisible();
+      await expect(page.locator('.new-document')).toHaveAttribute('data-hint', '新建文档 (F6)');
+      await expect(page.locator('.format-actions button').first()).toHaveAttribute(
+        'data-hint',
+        '粗体 (Ctrl+Shift+B)',
+      );
+      await expect(page.locator('.format-actions button').nth(1)).toHaveAttribute(
+        'data-hint',
+        '斜体',
+      );
       await selectAllAndType(page, 'Typilex');
       await page.keyboard.press('ControlOrMeta+a');
       for (const key of ['b', 'i', 'n']) await page.keyboard.press('ControlOrMeta+' + key);

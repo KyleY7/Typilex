@@ -1,10 +1,11 @@
-import { test, expect, editorSnapshot } from './m2-editor-fixture';
+import { test, expect, editorSnapshot, openEditingTools } from './m2-editor-fixture';
 import { selectAllAndType, shortcut, setDialogs } from './electron-helpers';
 import { writeFile, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 
 test.use({ trace: 'off' });
+test.beforeEach(openEditingTools);
 async function clear(page: Page) {
   await page.locator('.cm-content').focus();
   await shortcut(page, 'A');

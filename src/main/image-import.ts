@@ -2,7 +2,7 @@ import { tr } from '../shared/i18n';
 import path from 'node:path';
 import { lstat, mkdir, open, realpath } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { imageMime, readLocalImage } from './images';
+import { imageMime, readLocalBytes } from './images';
 import { DocumentError } from '../shared/contracts';
 import { maxImageBytes } from '../shared/image-contracts';
 import type { EditorSettings } from '../shared/editor-settings';
@@ -120,8 +120,7 @@ export async function importImages(
         checkPath(source);
         if (!path.isAbsolute(source) || !imageName(source) || !(await lstat(source)).isFile())
           fail(tr('请选择本地图片文件。'));
-        const data = await readLocalImage(source);
-        bytes = Buffer.from(data.data.slice(data.data.indexOf(',') + 1), 'base64');
+        bytes = await readLocalBytes(source);
         file = source;
       } else {
         if (!(source instanceof Uint8Array) || source.byteLength > maxImageBytes)
